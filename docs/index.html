@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Does the Long Tail Still Hide Low-Hanging Fruit? — On-Chain Arbitrage Research</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --paper: #ffffff;
+    --ink: #171717;
+    --ink-soft: #404040;
+    --muted-ink: #6b7280;
+    --border: #e5e5e0;
+    --border-strong: #171717;
+    --blue: #1d4ed8;
+    --blue-tint: #eff6ff;
+    --red: #b91c1c;
+    --red-soft: #dc2626;
+    --red-tint: #fef2f2;
+    --muted-bar: #d4d4d8;
+    --callout-bg: #f5f5f0;
+    --serif: 'Georgia', 'Iowan Old Style', 'Palatino Linotype', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --mono: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  html[data-theme="dark"] {
+    --bg: #0f1115;
+    --paper: #161920;
+    --ink: #f3f4f6;
+    --ink-soft: #d1d5db;
+    --muted-ink: #9ca3af;
+    --border: #2a2f3a;
+    --border-strong: #e5e7eb;
+    --blue: #60a5fa;
+    --blue-tint: rgba(96, 165, 250, 0.12);
+    --red: #f87171;
+    --red-soft: #fb7185;
+    --red-tint: rgba(248, 113, 113, 0.12);
+    --muted-bar: #3f4756;
+    --callout-bg: #1c2029;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 16.5px; line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle top reading progress bar */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: var(--blue); z-index: 100; transition: width 0.08s linear;
+  }
+
+  /* Top Navigation Bar */
+  .topbar {
+    max-width: 960px; margin: 0 auto; padding: 20px 24px 0 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--muted-ink);
+  }
+  .topbar-brand { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+  .topbar-actions { display: flex; gap: 10px; align-items: center; }
+  .top-btn {
+    background: transparent; color: var(--ink); border: 1px solid var(--border);
+    padding: 5px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: var(--sans);
+    text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .top-btn:hover { border-color: var(--border-strong); }
+  .top-link { color: var(--blue); border-color: var(--blue); }
+  .top-link:hover { background: var(--blue); color: var(--paper); }
+  .byline a { color: var(--blue); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--blue); }
+  .byline a:hover { opacity: 0.8; }
+
+  /* Article Container */
+  article {
+    max-width: 720px; margin: 36px auto 88px auto; padding: 0 24px;
+  }
+
+  /* Hero Header */
+  .post-header {
+    margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--border);
+  }
+  .kicker {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 12px;
+  }
+  h1 {
+    font-family: var(--serif); font-size: 38px; font-weight: 700; line-height: 1.16;
+    letter-spacing: -0.02em; color: var(--ink); margin-bottom: 16px;
+  }
+  .standfirst {
+    font-size: 19px; line-height: 1.55; color: var(--ink-soft); margin-bottom: 20px;
+  }
+  .byline {
+    display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted-ink);
+  }
+
+  /* Prose */
+  p { margin-bottom: 20px; color: var(--ink-soft); }
+  p strong { color: var(--ink); font-weight: 600; }
+  h2 {
+    font-family: var(--serif); font-size: 26px; font-weight: 700; line-height: 1.25;
+    color: var(--ink); margin: 48px 0 16px 0; padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 17px; font-weight: 700; color: var(--ink); margin: 28px 0 10px 0;
+  }
+  ul, ol { margin: 0 0 22px 22px; color: var(--ink-soft); }
+  li { margin-bottom: 10px; }
+  li strong { color: var(--ink); }
+
+  /* Clean Executive Verdict Box */
+  .verdict-box {
+    background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--blue);
+    padding: 20px 24px; margin: 28px 0 34px 0;
+  }
+  .verdict-label {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 8px;
+  }
+  .verdict-box p { margin-bottom: 0; font-size: 15.5px; color: var(--ink); }
+
+  /* Key Numbers Strip */
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin: 28px -40px 36px -40px; padding: 18px 22px;
+    background: var(--paper); border-top: 2px solid var(--border-strong); border-bottom: 1px solid var(--border);
+  }
+  .stat-num { font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1.15; color: var(--ink); }
+  .stat-num.blue { color: var(--blue); }
+  .stat-num.red { color: var(--red); }
+  .stat-lbl { font-size: 12px; color: var(--muted-ink); line-height: 1.35; margin-top: 4px; }
+
+  /* Breakout Visual Figures */
+  figure.chart-fig {
+    margin: 34px -70px 38px -70px;
+    background: var(--paper); border: 1px solid var(--border);
+    padding: 22px 24px 18px 24px;
+  }
+  .fig-kicker {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted-ink); margin-bottom: 3px;
+  }
+  .fig-title {
+    font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 4px;
+  }
+  .fig-sub { font-size: 13.5px; color: var(--muted-ink); margin-bottom: 16px; line-height: 1.45; }
+  .fig-svg { width: 100%; height: auto; display: block; }
+  figcaption {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    font-size: 12.5px; color: var(--muted-ink); line-height: 1.45;
+  }
+
+  /* SVG Text & Lines */
+  .svg-panel-title { font-family: var(--sans); font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+  .svg-grid { stroke: var(--border); stroke-width: 1; }
+  .svg-axis { stroke: var(--border-strong); stroke-width: 1.2; }
+  .svg-zero { stroke: var(--muted-ink); stroke-width: 1.2; stroke-dasharray: 4,3; }
+  .svg-ax { font-family: var(--mono); font-size: 10.5px; fill: var(--muted-ink); }
+  .svg-ax-cap { font-family: var(--sans); font-size: 11.5px; fill: var(--muted-ink); }
+  .svg-lbl { font-family: var(--sans); font-size: 11.5px; fill: var(--ink); }
+  .svg-val { font-family: var(--mono); font-size: 11px; font-weight: 700; }
+  .svg-zone-blue { font-family: var(--sans); font-size: 11px; font-weight: 600; fill: var(--blue); }
+
+  /* Plain-English Inline Concept Note */
+  .aside-note {
+    background: var(--callout-bg); border-left: 3px solid var(--muted-ink);
+    padding: 14px 18px; margin: 22px 0; font-size: 14.5px; color: var(--ink-soft);
+  }
+  .aside-note strong { color: var(--ink); }
+
+  /* Simple Readable Comparison Table */
+  table.clean-tbl {
+    width: 100%; border-collapse: collapse; margin: 24px 0 30px 0; font-size: 14px;
+  }
+  table.clean-tbl th {
+    text-align: left; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--muted-ink);
+    border-top: 2px solid var(--border-strong); border-bottom: 1px solid var(--border-strong);
+    padding: 10px 10px;
+  }
+  table.clean-tbl td {
+    padding: 11px 10px; border-bottom: 1px solid var(--border); color: var(--ink-soft); vertical-align: top;
+  }
+  table.clean-tbl td strong { color: var(--ink); }
+  .pill-ok { color: var(--blue); font-weight: 700; }
+  .pill-no { color: var(--red); font-weight: 700; }
+
+  /* Limitations Card Grid */
+  .lim-list {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px -40px 30px -40px;
+  }
+  .lim-card {
+    background: var(--paper); border: 1px solid var(--border); padding: 18px 20px;
+  }
+  .lim-card h4 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .lim-card p { font-size: 13.8px; line-height: 1.55; margin-bottom: 0; }
+
+  /* Footer */
+  .post-footer {
+    margin-top: 56px; padding-top: 22px; border-top: 2px solid var(--border-strong);
+    font-size: 13px; color: var(--muted-ink); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  @media (max-width: 880px) {
+    figure.chart-fig, .stat-strip, .lim-list { margin-left: 0; margin-right: 0; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+    .lim-list { grid-template-columns: 1fr; }
+    h1 { font-size: 30px; }
+  }
+  @media print {
+    body { background: #ffffff; }
+    .topbar, .progress-bar { display: none !important; }
+    figure.chart-fig, .lim-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="prog"></div>
+
+<nav class="topbar">
+  <div class="topbar-brand">On-Chain Market Structure Notes</div>
+  <div class="topbar-actions">
+    <a class="top-btn top-link" href="https://github.com/apoideas/uniswap-arbitrage-investigation" target="_blank" rel="noopener">GitHub Repo &amp; Code ↗</a>
+    <button class="top-btn" id="btn-theme">Dark Mode</button>
+    <button class="top-btn" onclick="window.print()">Print / PDF</button>
+  </div>
+</nav>
+
+<article>
+  <header class="post-header">
+    <div class="kicker">Empirical Research Essay</div>
+    <h1>Does the Long Tail Still Hide Low-Hanging Fruit?</h1>
+    <p class="standfirst">
+      An empirical investigation of low-latency on-chain arbitrage across six blockchains,
+      2,321 decentralized liquidity pools, 160 million swaps, and a live trading bot.
+    </p>
+    <div class="byline">
+      <span>Data window: May – November 2026 (183 days)</span>
+      <span>·</span>
+      <span>8 min read</span>
+      <span>·</span>
+      <span>Code &amp; replication data: <a href="https://github.com/apoideas/uniswap-arbitrage-investigation" target="_blank" rel="noopener">github.com/apoideas/uniswap-arbitrage-investigation</a></span>
+    </div>
+  </header>
+
+  <div class="verdict-box">
+    <div class="verdict-label">The Short Answer</div>
+    <p>
+      <strong>Yes — the long tail of decentralized crypto markets still hides real, repeatable pricing gaps that high-speed firms ignore.</strong>
+      However, almost none of it is “low-hanging fruit” for a classic fast arbitrage bot.
+      Two stubborn walls stand in the way: <strong>network physics</strong> kills instant trades run from ordinary internet connections,
+      and <strong>high pool swap fees (0.30% to 1.00% each way)</strong> quietly swallow slower long-tail price gaps.
+      The real opportunity comes from flipping the trade around: collecting those high fees as a hedged liquidity provider,
+      or trading slow cross-market relationships on low-fee futures exchanges instead.
+    </p>
+  </div>
+
+  <p>
+    There is an appealing piece of folklore in decentralized finance: everyone knows the giant Ethereum and Bitcoin pools
+    are fought over by institutional bots paying millions for co-located servers and priority block space — so an independent
+    builder should head for the <em>long tail</em>. Smaller tokens, newer layer-two networks, and obscure pool pairs ought to be
+    too small for big firms to bother with, leaving easy arbitrage profits waiting to be picked up.
+  </p>
+
+  <p>
+    Rather than guess whether that story is still true in 2026, we tested it from both directions. First, we built and ran a live
+    multi-chain arbitrage bot to measure what actually happens when you try to capture on-chain price discrepancies in real time.
+    Then, we pulled six months of full swap histories across <strong>2,321 Uniswap pools</strong> on Ethereum, Base, and Arbitrum,
+    combined them with <strong>50 major futures markets</strong> and <strong>$693 million in decoded lending liquidations</strong>,
+    and hunted systematically for whatever inefficiencies survived realistic trading costs.
+  </p>
+
+  <div class="stat-strip">
+    <div>
+      <div class="stat-num">2,452</div>
+      <div class="stat-lbl">Live arbitrage candidates evaluated by our bot across 6 blockchains</div>
+    </div>
+    <div>
+      <div class="stat-num red">0 / 37</div>
+      <div class="stat-lbl">Broadcast on-chain trades won (total gas spent: $0.56)</div>
+    </div>
+    <div>
+      <div class="stat-num blue">1,089</div>
+      <div class="stat-lbl">Active markets analyzed across 6 months (592,416 token pairs)</div>
+    </div>
+    <div>
+      <div class="stat-num">15 sec</div>
+      <div class="stat-lbl">Time until cross-market shock profits turn negative after fees</div>
+    </div>
+  </div>
+
+  <h2>1. How We Went About Answering the Question</h2>
+
+  <p>
+    Most arbitrage write-ups fail for one of two reasons: either they rely on idealized historical backtests that ignore how
+    real transactions fail on-chain, or they only inspect a handful of popular pools. We designed a three-stage test to avoid both traps.
+  </p>
+
+  <ol>
+    <li>
+      <strong>Live execution canary (testing real-world speed):</strong>
+      We built a fast Rust execution engine connected to public real-time feeds across six networks — Ethereum, Base, Arbitrum,
+      Polygon, Unichain, and Hyperliquid’s Ethereum-compatible layer — monitoring 2,680 pools. Every candidate trade used a
+      <em>flash loan</em> (borrowing funds and repaying them inside the exact same transaction, so zero trading capital was risked)
+      and a smart contract safety check that automatically cancelled the transaction if final profit slipped below zero.
+      Private signing keys were isolated inside a separate network-air-gapped local process.
+    </li>
+    <li>
+      <strong>Full-universe historical audit (160 million swaps + 11.6 million one-second trades):</strong>
+      To see what our live bot might be missing, we aggregated six months of every swap across all 2,321 eligible Uniswap pools
+      into synchronized 5-minute and 1-hour bars, merged them with 50 liquid Binance futures markets and 44,188 on-chain lending
+      liquidations from Morpho, Aave, and Compound. We also streamed 11.6 million one-second futures trades to measure exact
+      bid-ask spreads — always simulating buys at the real asking price and sells at the real bidding price, never the midpoint.
+    </li>
+    <li>
+      <strong>Blind out-of-sample verification (guarding against data mining):</strong>
+      When you scan more than half a million pairs of tokens, dozens will look profitable purely by coincidence.
+      Every single pattern in our study was discovered strictly on the first five months and then graded on an untouched
+      31-day final month. We also ran random timestamp-shuffle tests and charged every strategy realistic round-trip pool fees,
+      exchange fees, gas, and margin requirements.
+    </li>
+  </ol>
+
+  <div class="aside-note">
+    <strong>A subtle data trap we caught along the way:</strong>
+    Many smaller Uniswap pools price tokens in Ethereum rather than Dollars. If a quiet pool has no trades for an hour,
+    converting its stale Ethereum ratio into Dollars using live Ethereum prices makes the token appear to move in lockstep with
+    Ethereum even though nobody traded it. We eliminated this phantom correlation by converting prices to Dollars <em>only on bars
+    where a real swap occurred</em> before carrying prices forward.
+  </div>
+
+  <h2>2. Finding One: Speed Still Kills — Even in Obscure Pools</h2>
+
+  <p>
+    Our live bot ran smoothly from a local machine and evaluated <strong>2,452</strong> multi-pool arbitrage candidates.
+    Its local pre-flight simulator caught and discarded <strong>97.1%</strong> of dead opportunities before spending a penny of gas,
+    and gas-guard rails rejected another 33. That left <strong>37</strong> trades that looked genuinely profitable
+    in simulation and were broadcast live to the blockchains — mostly on Base and Hyperliquid, including obscure long-tail routes.
+  </p>
+
+  <p>
+    <strong>Not a single one won.</strong> All 37 transactions reverted on-chain (safely cancelling themselves thanks to our
+    minimum-profit smart contract guard, costing just <strong>$0.56</strong> in total gas).
+    The telemetry logs immediately revealed why.
+  </p>
+
+  <figure class="chart-fig">
+    <div class="fig-kicker">Figure 1 · Live Bot Telemetry (2,452 Evaluated Candidates)</div>
+    <div class="fig-title">Our local code took 1.3 milliseconds. The internet took 422.</div>
+    <div class="fig-sub">
+      Even with a microsecond-speed Rust engine, checking live blockchain state and broadcasting a transaction from a home
+      connection took longer than an entire block on modern networks.
+    </div>
+    <svg viewBox="0 0 820 290" class="fig-svg" role="img" aria-label="Bot latency breakdown and block arrival delay">
+<text x="16" y="20" class="svg-panel-title">A. Median time spent per trade step (linear scale)</text>
+<line x1="210.0" y1="42" x2="210.0" y2="230" class="svg-grid"/>
+<text x="210.0" y="246" text-anchor="middle" class="svg-ax">0 ms</text>
+<line x1="283.7" y1="42" x2="283.7" y2="230" class="svg-grid"/>
+<text x="283.7" y="246" text-anchor="middle" class="svg-ax">100 ms</text>
+<line x1="357.4" y1="42" x2="357.4" y2="230" class="svg-grid"/>
+<text x="357.4" y="246" text-anchor="middle" class="svg-ax">200 ms</text>
+<line x1="210" y1="42" x2="210" y2="230" class="svg-axis"/>
+<text x="200" y="69.5" text-anchor="end" class="svg-lbl">Local opportunity detection</text>
+<rect x="210" y="56.5" width="2.5" height="18" rx="2" fill="var(--blue)"/>
+<text x="219.5" y="69.5" class="svg-val" fill="var(--blue)">0.015 ms</text>
+<text x="200" y="116.5" text-anchor="end" class="svg-lbl">Air-gapped transaction signing</text>
+<rect x="210" y="103.5" width="2.5" height="18" rx="2" fill="var(--blue)"/>
+<text x="219.5" y="116.5" class="svg-val" fill="var(--blue)">1.24 ms</text>
+<text x="200" y="163.5" text-anchor="end" class="svg-lbl">Live chain state check</text>
+<rect x="210" y="150.5" width="117.5" height="18" rx="2" fill="var(--red-soft)"/>
+<text x="334.5" y="163.5" class="svg-val" fill="var(--red-soft)">160 ms</text>
+<text x="200" y="210.5" text-anchor="end" class="svg-lbl">Sending trade to network</text>
+<rect x="210" y="197.5" width="193.1" height="18" rx="2" fill="var(--red)"/>
+<text x="410.1" y="210.5" class="svg-val" fill="var(--red)">262 ms</text>
+<text x="315.0" y="276" text-anchor="middle" class="svg-ax-cap">Network travel made up 99.7% of total delay</text>
+<line x1="478" y1="16" x2="478" y2="266" class="svg-grid"/>
+<text x="502" y="20" class="svg-panel-title">B. When our 37 live trades actually landed</text>
+<line x1="532" y1="230.0" x2="798" y2="230.0" class="svg-grid"/>
+<text x="524" y="233.5" text-anchor="end" class="svg-ax">0</text>
+<line x1="532" y1="167.3" x2="798" y2="167.3" class="svg-grid"/>
+<text x="524" y="170.8" text-anchor="end" class="svg-ax">5</text>
+<line x1="532" y1="104.7" x2="798" y2="104.7" class="svg-grid"/>
+<text x="524" y="108.2" text-anchor="end" class="svg-ax">10</text>
+<line x1="532" y1="42.0" x2="798" y2="42.0" class="svg-grid"/>
+<text x="524" y="45.5" text-anchor="end" class="svg-ax">15</text>
+<line x1="532" y1="230" x2="798" y2="230" class="svg-axis"/>
+<text x="554.2" y="224.0" text-anchor="middle" class="svg-val" fill="var(--blue)">0</text>
+<text x="554.2" y="246" text-anchor="middle" class="svg-ax">Same</text>
+<rect x="584.5" y="204.9" width="28" height="25.1" rx="2" fill="var(--red)"/>
+<text x="598.5" y="198.9" text-anchor="middle" class="svg-val" fill="var(--red)">2</text>
+<text x="598.5" y="246" text-anchor="middle" class="svg-ax">1 blk</text>
+<rect x="628.8" y="154.8" width="28" height="75.2" rx="2" fill="var(--red)"/>
+<text x="642.8" y="148.8" text-anchor="middle" class="svg-val" fill="var(--red)">6</text>
+<text x="642.8" y="246" text-anchor="middle" class="svg-ax">2 blks</text>
+<rect x="673.2" y="167.3" width="28" height="62.7" rx="2" fill="var(--red)"/>
+<text x="687.2" y="161.3" text-anchor="middle" class="svg-val" fill="var(--red)">5</text>
+<text x="687.2" y="246" text-anchor="middle" class="svg-ax">3 blks</text>
+<rect x="717.5" y="92.1" width="28" height="137.9" rx="2" fill="var(--red)"/>
+<text x="731.5" y="86.1" text-anchor="middle" class="svg-val" fill="var(--red)">11</text>
+<text x="731.5" y="246" text-anchor="middle" class="svg-ax">4 blks</text>
+<rect x="761.8" y="67.1" width="28" height="162.9" rx="2" fill="var(--red)"/>
+<text x="775.8" y="61.1" text-anchor="middle" class="svg-val" fill="var(--red)">13</text>
+<text x="775.8" y="246" text-anchor="middle" class="svg-ax">5+ blks</text>
+<text x="665.0" y="276" text-anchor="middle" class="svg-ax-cap">Zero transactions landed in the target block</text>
+</svg>
+    <figcaption>
+      Source: Logged execution attempts across Ethereum, Base, Arbitrum, Polygon, Unichain, and Hyperliquid.
+      Base produces sub-blocks every 200 milliseconds; colocated trading servers sit less than 5 milliseconds from block builders.
+    </figcaption>
+  </figure>
+
+  <p>
+    The lesson is stark: optimizing local code barely moves the needle when <strong>99.7% of your total delay is network travel time</strong>.
+    On networks producing blocks every 200 to 1,000 milliseconds, a 423-millisecond round trip guarantees your transaction
+    arrives one to five blocks late — long after colocated searchers have already flattened the price discrepancy.
+  </p>
+
+  <p>
+    Even when we stepped off-chain to test cross-asset momentum (buying lagging altcoins on futures exchanges right after a sharp
+    Bitcoin or Ethereum shock), our one-second order-book audit exposed the same unforgiving clock.
+  </p>
+
+  <figure class="chart-fig">
+    <div class="fig-kicker">Figure 2 · Sub-Minute Order-Book Audit (11.6 Million One-Second Trades)</div>
+    <div class="fig-title">Real cross-market shock profits evaporate within 15 seconds</div>
+    <div class="fig-sub">
+      Net profit per trade after crossing the real bid-ask spread and paying 0.07% round-trip futures fees,
+      measured across 10 altcoins following sharp 15-second Bitcoin or Ethereum moves.
+    </div>
+    <svg viewBox="0 0 820 310" class="fig-svg" role="img" aria-label="Profit decay from 1 second to 60 seconds after a market shock">
+<rect x="72" y="34" width="543" height="76.7" fill="var(--blue-tint)"/>
+<text x="82" y="50" class="svg-zone-blue">Profitable after real spread &amp; exchange fees</text>
+<line x1="72" y1="238.4" x2="615" y2="238.4" class="svg-grid"/>
+<text x="62" y="242.4" text-anchor="end" class="svg-ax">-0.20%</text>
+<line x1="72" y1="174.6" x2="615" y2="174.6" class="svg-grid"/>
+<text x="62" y="178.6" text-anchor="end" class="svg-ax">-0.10%</text>
+<line x1="72" y1="110.7" x2="615" y2="110.7" class="svg-zero"/>
+<text x="62" y="114.7" text-anchor="end" class="svg-ax">+0.00%</text>
+<line x1="72" y1="46.8" x2="615" y2="46.8" class="svg-grid"/>
+<text x="62" y="50.8" text-anchor="end" class="svg-ax">+0.10%</text>
+<line x1="72.0" y1="34" x2="72.0" y2="264" class="svg-grid"/>
+<text x="72.0" y="282" text-anchor="middle" class="svg-ax">1 sec</text>
+<line x1="180.6" y1="34" x2="180.6" y2="264" class="svg-grid"/>
+<text x="180.6" y="282" text-anchor="middle" class="svg-ax">2 sec</text>
+<line x1="289.2" y1="34" x2="289.2" y2="264" class="svg-grid"/>
+<text x="289.2" y="282" text-anchor="middle" class="svg-ax">5 sec</text>
+<line x1="397.8" y1="34" x2="397.8" y2="264" class="svg-grid"/>
+<text x="397.8" y="282" text-anchor="middle" class="svg-ax">15 sec</text>
+<line x1="506.4" y1="34" x2="506.4" y2="264" class="svg-grid"/>
+<text x="506.4" y="282" text-anchor="middle" class="svg-ax">30 sec</text>
+<line x1="615.0" y1="34" x2="615.0" y2="264" class="svg-grid"/>
+<text x="615.0" y="282" text-anchor="middle" class="svg-ax">60 sec</text>
+<line x1="72" y1="34" x2="72" y2="264" class="svg-axis"/>
+<polyline points="72.0,110.7 180.6,110.7 289.2,110.7 397.8,110.7 506.4,110.7 615.0,110.7" fill="none" stroke="var(--blue)" stroke-width="2.8"  stroke-linejoin="round"/>
+<circle cx="72.0" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="180.6" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="289.2" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="397.8" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="506.4" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="615.0" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--blue)" stroke-width="2"/>
+<line x1="620.0" y1="110.7" x2="633.0" y2="187.0" stroke="var(--blue)" stroke-opacity="0.45" stroke-width="1"/>
+<text x="637.0" y="190.0" class="svg-val" fill="var(--blue)">Active liquidation waves</text>
+<text x="637.0" y="203.0" class="svg-ax">(+0.00% at 60s)</text>
+<polyline points="72.0,110.7 180.6,110.7 289.2,110.7 397.8,110.7 506.4,110.7 615.0,110.7" fill="none" stroke="var(--red)" stroke-width="1.9" stroke-dasharray="2,3" stroke-linejoin="round"/>
+<circle cx="72.0" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--red)" stroke-width="2"/>
+<circle cx="180.6" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--red)" stroke-width="2"/>
+<circle cx="289.2" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--red)" stroke-width="2"/>
+<circle cx="397.8" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--red)" stroke-width="2"/>
+<circle cx="506.4" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--red)" stroke-width="2"/>
+<circle cx="615.0" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--red)" stroke-width="2"/>
+<line x1="620.0" y1="110.7" x2="633.0" y2="139.0" stroke="var(--red)" stroke-opacity="0.45" stroke-width="1"/>
+<text x="637.0" y="142.0" class="svg-val" fill="var(--red)">Calm-day false alarms</text>
+<text x="637.0" y="155.0" class="svg-ax">(+0.00% at 60s)</text>
+<polyline points="72.0,110.7 180.6,110.7 289.2,110.7 397.8,110.7 506.4,110.7 615.0,110.7" fill="none" stroke="var(--muted-ink)" stroke-width="1.9" stroke-dasharray="5,4" stroke-linejoin="round"/>
+<circle cx="72.0" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--muted-ink)" stroke-width="2"/>
+<circle cx="180.6" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--muted-ink)" stroke-width="2"/>
+<circle cx="289.2" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--muted-ink)" stroke-width="2"/>
+<circle cx="397.8" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--muted-ink)" stroke-width="2"/>
+<circle cx="506.4" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--muted-ink)" stroke-width="2"/>
+<circle cx="615.0" cy="110.7" r="3.8" fill="var(--paper)" stroke="var(--muted-ink)" stroke-width="2"/>
+<line x1="620.0" y1="110.7" x2="633.0" y2="233.0" stroke="var(--muted-ink)" stroke-opacity="0.45" stroke-width="1"/>
+<text x="637.0" y="236.0" class="svg-val" fill="var(--muted-ink)">Normal shocks (no wave)</text>
+<text x="637.0" y="249.0" class="svg-ax">(+0.00% at 60s)</text>
+<text x="80.0" y="100.7" class="svg-val" fill="var(--blue)">+0.00% net</text>
+<text x="403.8" y="100.7" class="svg-val" fill="var(--red)">Negative by 15s</text>
+<text x="343.5" y="302" text-anchor="middle" class="svg-ax-cap">Delay between market shock and trade execution (180-second hold across 10 altcoins)</text>
+</svg>
+    <figcaption>
+      During active liquidation waves, acting within 1 to 2 seconds yielded real net profits on liquid coins such as Avalanche (+0.25%)
+      and Dogecoin (+0.13%). Waiting 60 seconds turned the exact same trades into a −0.13% loss. Illiquid coins like GMX lost −0.15%
+      even at 2 seconds due to wide spreads.
+    </figcaption>
+  </figure>
+
+  <h2>3. Finding Two: The Long Tail <em>Is</em> Full of Gaps — And Fees Eat Them</h2>
+
+  <p>
+    If sub-second races are off the table without colocated infrastructure, the natural next question is whether <em>slower</em>
+    inefficiencies exist across the long tail — gaps lasting five minutes to several hours that high-speed bots ignore.
+  </p>
+
+  <p>
+    We scanned <strong>592,416 token pairs</strong> across 1,089 active markets at the 1-hour horizon for five distinct kinds of
+    non-obvious relationships. To our surprise, <strong>four of the five patterns genuinely existed and repeated reliably
+    in the unseen final month</strong>:
+  </p>
+
+  <ul>
+    <li>
+      <strong>Hidden structural twins (96% verified):</strong>
+      Once we mathematically subtracted Bitcoin and Ethereum’s influence, hundreds of real long-tail links jumped out —
+      including tokenized gold pairs (<code>XAUt</code> and <code>PAXG</code> moving at 92% lockstep), cross-chain Euro tokens (91%),
+      and unlabeled bridged tokens on Base tracking their Ethereum originals (such as Morpho at 87%, Aave at 78%, and NPC at 74%).
+      A random timestamp-shuffle check topped out at just 11%, confirming the links were structural, not luck.
+    </li>
+    <li>
+      <strong>Slow catch-up pairs (100% verified):</strong>
+      We found <strong>491 long-tail pairs</strong> that looked completely unrelated over 5-minute windows (because smaller pools
+      trade infrequently and out of sync) yet tightly converged to <strong>90%–98% lockstep</strong> over a full day.
+    </li>
+    <li>
+      <strong>1-hour early-warning signals (70%–94% verified):</strong>
+      Heavy net buying pressure on cheaper 0.01%–0.30% pools reliably predicted price movements <strong>one hour later</strong>
+      in slower 0.30%–1.00% pools — such as wrapped TAO and Ether.fi. On-chain lending liquidations also reliably forecast
+      elevated next-hour volatility across mid-cap tokens and tokenized gold.
+    </li>
+    <li>
+      <strong>Hidden crash dominoes (26% repeated — roughly 60 pairs):</strong>
+      Tokens that ignored each other in calm markets (under 25% lockstep) yet suddenly crashed together during selloffs —
+      notably Ethereum lending and restaking tokens like Dolomite and Renzo jumping from 22% to 59% lockstep in crashes.
+    </li>
+  </ul>
+
+  <figure class="chart-fig">
+    <div class="fig-kicker">Figure 3 · Time-Scale Divergence (491 Verified Non-Peg Pairs)</div>
+    <div class="fig-title">Pairs that look chaotic at 5 minutes lock together over a day</div>
+    <div class="fig-sub">
+      Each line tracks how closely two pools moved together in the unseen final month as the measurement window widens
+      from 5 minutes to 1 hour to 1 full day.
+    </div>
+    <svg viewBox="0 0 820 290" class="fig-svg" role="img" aria-label="Correlation increasing from 5 minutes to 1 hour to 1 day">
+<line x1="74" y1="237.3" x2="515" y2="237.3" class="svg-grid"/>
+<text x="64" y="241.3" text-anchor="end" class="svg-ax">-40%</text>
+<line x1="74" y1="178.5" x2="515" y2="178.5" class="svg-zero"/>
+<text x="64" y="182.5" text-anchor="end" class="svg-ax">+0%</text>
+<line x1="74" y1="119.6" x2="515" y2="119.6" class="svg-grid"/>
+<text x="64" y="123.6" text-anchor="end" class="svg-ax">+40%</text>
+<line x1="74" y1="60.8" x2="515" y2="60.8" class="svg-grid"/>
+<text x="64" y="64.8" text-anchor="end" class="svg-ax">+80%</text>
+<line x1="74" y1="31.4" x2="515" y2="31.4" class="svg-grid"/>
+<text x="64" y="35.4" text-anchor="end" class="svg-ax">+100%</text>
+<line x1="74.0" y1="24" x2="74.0" y2="252" class="svg-axis"/>
+<text x="74.0" y="272" text-anchor="middle" class="svg-lbl">5-Minute Window</text>
+<line x1="294.5" y1="24" x2="294.5" y2="252" class="svg-axis"/>
+<text x="294.5" y="272" text-anchor="middle" class="svg-lbl">1-Hour Window</text>
+<line x1="515.0" y1="24" x2="515.0" y2="252" class="svg-axis"/>
+<text x="515.0" y="272" text-anchor="middle" class="svg-lbl">1-Day Window</text>
+<polyline points="74.0,243.6 294.5,107.4 515.0,33.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-opacity="0.42"/>
+<circle cx="74.0" cy="243.6" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="294.5" cy="107.4" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="515.0" cy="33.9" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<line x1="520.0" y1="33.9" x2="535.0" y2="33.0" stroke="var(--ink)" stroke-opacity="0.4" stroke-width="1"/>
+<text x="539.0" y="36.0" class="svg-lbl" fill="var(--ink-soft)">XAUt/WETH / PAXG/USDT  (-44% → 98%)</text>
+<polyline points="74.0,237.9 294.5,107.1 515.0,33.9" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-opacity="0.42"/>
+<circle cx="74.0" cy="237.9" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="294.5" cy="107.1" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="515.0" cy="33.9" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<line x1="520.0" y1="33.9" x2="535.0" y2="67.3" stroke="var(--ink)" stroke-opacity="0.4" stroke-width="1"/>
+<text x="539.0" y="70.3" class="svg-lbl" fill="var(--ink-soft)">XAUt/WETH / XAUt/USDT  (-40% → 98%)</text>
+<polyline points="74.0,206.8 294.5,85.9 515.0,34.3" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-opacity="0.42"/>
+<circle cx="74.0" cy="206.8" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="294.5" cy="85.9" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="515.0" cy="34.3" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<line x1="520.0" y1="34.3" x2="535.0" y2="101.7" stroke="var(--ink)" stroke-opacity="0.4" stroke-width="1"/>
+<text x="539.0" y="104.7" class="svg-lbl" fill="var(--ink-soft)">XAUt/USDC / XAUt/WETH  (-19% → 98%)</text>
+<polyline points="74.0,149.6 294.5,68.9 515.0,35.2" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-opacity="0.42"/>
+<circle cx="74.0" cy="149.6" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="294.5" cy="68.9" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="515.0" cy="35.2" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<line x1="520.0" y1="35.2" x2="535.0" y2="136.0" stroke="var(--ink)" stroke-opacity="0.4" stroke-width="1"/>
+<text x="539.0" y="139.0" class="svg-lbl" fill="var(--ink-soft)">WBTC/kBTC / ETH/cbBTC  (+20% → 97%)</text>
+<polyline points="74.0,218.6 294.5,115.5 515.0,35.3" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-opacity="0.42"/>
+<circle cx="74.0" cy="218.6" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="294.5" cy="115.5" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="515.0" cy="35.3" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<line x1="520.0" y1="35.3" x2="535.0" y2="170.3" stroke="var(--ink)" stroke-opacity="0.4" stroke-width="1"/>
+<text x="539.0" y="173.3" class="svg-lbl" fill="var(--ink-soft)">ETH/XAUt / PAXG/USDT  (-27% → 97%)</text>
+<polyline points="74.0,172.0 294.5,137.4 515.0,43.4" fill="none" stroke="var(--blue)" stroke-width="2.8" stroke-opacity="1.0"/>
+<circle cx="74.0" cy="172.0" r="3.5" fill="var(--blue)" fill-opacity="1.0"/>
+<circle cx="294.5" cy="137.4" r="3.5" fill="var(--blue)" fill-opacity="1.0"/>
+<circle cx="515.0" cy="43.4" r="3.5" fill="var(--blue)" fill-opacity="1.0"/>
+<line x1="520.0" y1="43.4" x2="535.0" y2="204.7" stroke="var(--blue)" stroke-opacity="0.4" stroke-width="1"/>
+<text x="539.0" y="207.7" class="svg-val" fill="var(--blue)">USDC/WETH / wNXM/WETH  (+1.06% after fees)</text>
+<polyline points="74.0,165.2 294.5,83.6 515.0,47.4" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-opacity="0.42"/>
+<circle cx="74.0" cy="165.2" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="294.5" cy="83.6" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<circle cx="515.0" cy="47.4" r="3.5" fill="var(--ink)" fill-opacity="0.42"/>
+<line x1="520.0" y1="47.4" x2="535.0" y2="239.0" stroke="var(--ink)" stroke-opacity="0.4" stroke-width="1"/>
+<text x="539.0" y="242.0" class="svg-lbl" fill="var(--ink-soft)">WBTC/kBTC / WETH/USDT  (+9% → 89%)</text>
+<text x="16" y="138.0" transform="rotate(-90 16 138.0)" text-anchor="middle" class="svg-ax-cap">How closely prices move together</text>
+</svg>
+    <figcaption>
+      Asynchronous trading makes smaller pools appear noisy or even negatively correlated over 5-minute intervals
+      (such as gold-versus-Ether pools at −44%), before converging to 90%–98% daily lockstep. Only the highlighted blue pair
+      (wNXM/WETH vs. USDC/WETH) survived real pool swap fees as a taker trade.
+    </figcaption>
+  </figure>
+
+  <p>
+    And that brings us to the central twist of the entire investigation. When you look at raw prices on smaller Uniswap pools,
+    those slow convergence gaps and temporary stress splits look enormous — sometimes adding up to <strong>+2% to +12% gross</strong>
+    in a single month. <strong>Then you pay the pool’s swap fee.</strong>
+  </p>
+
+  <p>
+    Unlike centralized exchanges that charge 0.02% to 0.05% per trade, most long-tail on-chain pools charge <strong>0.30% to 1.00%
+    every time you swap</strong>. Entering and exiting a two-pool spread therefore costs <strong>0.64% to 2.00% round-trip</strong>
+    before gas or slippage. Once we deducted those real fees on the untouched final month, almost every single long-tail
+    arbitrage trade flipped from a paper profit into a real loss.
+  </p>
+
+  <figure class="chart-fig">
+    <div class="fig-kicker">Figure 4 · The Fee Moat (Unseen Final Month Backtest)</div>
+    <div class="fig-title">The long-tail mirage: real gross gaps swallowed by swap fees</div>
+    <div class="fig-sub">
+      Comparing gross monthly profit (gray) against actual net profit after paying real pool fees (blue = profit, red = loss)
+      for verified long-tail catch-up and stress-split pairs.
+    </div>
+    <svg viewBox="0 0 820 315" class="fig-svg" role="img" aria-label="Gross return before fees versus net return after real pool fees">
+<rect x="285" y="8" width="11" height="9" rx="1" fill="var(--muted-bar)"/>
+<text x="301" y="16" class="svg-lbl">Gross return before swap fees</text>
+<rect x="500" y="8" width="11" height="9" rx="1" fill="var(--blue)"/>
+<text x="516" y="16" class="svg-lbl">Profit after real fees</text>
+<rect x="655" y="8" width="11" height="9" rx="1" fill="var(--red)"/>
+<text x="671" y="16" class="svg-lbl">Loss after real fees</text>
+<line x1="325.2" y1="34" x2="325.2" y2="275" class="svg-grid"/>
+<text x="325.2" y="291" text-anchor="middle" class="svg-ax">-8%</text>
+<line x1="405.6" y1="34" x2="405.6" y2="275" class="svg-grid"/>
+<text x="405.6" y="291" text-anchor="middle" class="svg-ax">-4%</text>
+<line x1="486.1" y1="34" x2="486.1" y2="275" class="svg-zero"/>
+<text x="486.1" y="291" text-anchor="middle" class="svg-ax">+0%</text>
+<line x1="561.9" y1="34" x2="561.9" y2="275" class="svg-grid"/>
+<text x="561.9" y="291" text-anchor="middle" class="svg-ax">+4%</text>
+<line x1="637.7" y1="34" x2="637.7" y2="275" class="svg-grid"/>
+<text x="637.7" y="291" text-anchor="middle" class="svg-ax">+8%</text>
+<line x1="713.6" y1="34" x2="713.6" y2="275" class="svg-grid"/>
+<text x="713.6" y="291" text-anchor="middle" class="svg-ax">+12%</text>
+<text x="273" y="58.1" text-anchor="end" class="svg-lbl">USDC/WETH (Ethereum) vs. wNXM/WETH (Eth…</text>
+<rect x="486.1" y="43.1" width="238.4" height="9" rx="1" fill="var(--muted-bar)"/>
+<text x="729.5" y="51.1" class="svg-ax">+12.6% gross</text>
+<rect x="486.1" y="55.1" width="20.0" height="10" rx="1" fill="var(--blue)"/>
+<text x="511.1" y="64.1" class="svg-val" fill="var(--blue)">+1.06% net</text>
+<text x="273" y="98.2" text-anchor="end" class="svg-lbl">WBTC/kBTC (Ethereum) vs. ETH/cbBTC (Bas…</text>
+<rect x="486.1" y="83.2" width="136.6" height="9" rx="1" fill="var(--muted-bar)"/>
+<text x="627.7" y="91.2" class="svg-ax">+7.2% gross</text>
+<rect x="475.9" y="95.2" width="10.2" height="10" rx="1" fill="var(--red)"/>
+<text x="470.9" y="104.2" text-anchor="end" class="svg-val" fill="var(--red)">-0.5% net</text>
+<text x="273" y="138.4" text-anchor="end" class="svg-lbl">XAUt/WETH (Ethereum) vs. PAXG/USDT (Eth…</text>
+<rect x="486.1" y="123.4" width="25.5" height="9" rx="1" fill="var(--muted-bar)"/>
+<text x="516.6" y="131.4" class="svg-ax">+1.3% gross</text>
+<rect x="339.8" y="135.4" width="146.2" height="10" rx="1" fill="var(--red)"/>
+<text x="491.1" y="144.4" text-anchor="start" class="svg-val" fill="var(--red)">-7.3% net</text>
+<text x="273" y="178.6" text-anchor="end" class="svg-lbl">ETH/XAUt (Ethereum) vs. PAXG/USDT (Ethe…</text>
+<rect x="486.1" y="163.6" width="22.5" height="9" rx="1" fill="var(--muted-bar)"/>
+<text x="513.6" y="171.6" class="svg-ax">+1.2% gross</text>
+<rect x="383.9" y="175.6" width="102.1" height="10" rx="1" fill="var(--red)"/>
+<text x="378.9" y="184.6" text-anchor="end" class="svg-val" fill="var(--red)">-5.1% net</text>
+<text x="273" y="218.8" text-anchor="end" class="svg-lbl">XAUt/WETH (Ethereum) vs. XAUt/USDT (Eth…</text>
+<rect x="486.1" y="203.8" width="17.5" height="9" rx="1" fill="var(--muted-bar)"/>
+<text x="508.6" y="211.8" class="svg-ax">+0.9% gross</text>
+<rect x="350.2" y="215.8" width="135.9" height="10" rx="1" fill="var(--red)"/>
+<text x="491.1" y="224.8" text-anchor="start" class="svg-val" fill="var(--red)">-6.8% net</text>
+<text x="273" y="258.9" text-anchor="end" class="svg-lbl">HLX/WETH vs. HLX/cbBTC (Stress split)</text>
+<rect x="486.1" y="243.9" width="38.6" height="9" rx="1" fill="var(--muted-bar)"/>
+<text x="529.7" y="251.9" class="svg-ax">+2.0% gross</text>
+<rect x="437.0" y="255.9" width="49.1" height="10" rx="1" fill="var(--red)"/>
+<text x="432.0" y="264.9" text-anchor="end" class="svg-val" fill="var(--red)">-2.4% net</text>
+<text x="513.5" y="309" text-anchor="middle" class="svg-ax-cap">Unseen final-month cumulative return (one-hour delayed trades, paying actual pool swap fees)</text>
+</svg>
+    <figcaption>
+      Every trade enforced a strict one-hour execution delay with zero lookahead. Even pairs generating +4% to +7% in gross price
+      convergence lost money once 0.35%–0.64% round-trip pool fees were deducted. Only wNXM/WETH vs. USDC/WETH (+12.6% gross) cleared
+      the fee barrier (+1.06% net).
+    </figcaption>
+  </figure>
+
+  <h2>4. Finding Three: Flipping the Table — Collecting the Toll Instead of Paying It</h2>
+
+  <p>
+    Once you see Figure 4, an obvious question follows: <em>if high 0.30% pool fees are consistently draining arbitrageurs,
+    who is keeping that money?</em>
+  </p>
+
+  <p>
+    The answer is the liquidity providers — provided they pick the right pools and neutralize their directional crypto exposure
+    using short futures hedges. We backtested <strong>116 eligible Uniswap pools</strong> across Ethereum, Base, and Arbitrum over
+    the full six months (including both the $342 million June crash and the $227 million November crash), reserving a realistic
+    <strong>25% of capital as idle futures margin</strong> and deducting gas, rebalancing costs, and adverse selection
+    (the hidden cost liquidity providers pay when faster traders pick off stale pool prices, known as <em>loss-versus-rebalancing</em>).
+  </p>
+
+  <figure class="chart-fig">
+    <div class="fig-kicker">Figure 5 · Full 116-Pool Audit &amp; 4-Hour Live On-Chain Verification</div>
+    <div class="fig-title">Where the real durability lives: Bitcoin/Ethereum crosses &amp; 0.30% tiers</div>
+    <div class="fig-sub">
+      Left: share of hedged pools passing strict out-of-sample profitability tests over six months.
+      Right: actual live swap fees accrued directly from on-chain pool contracts during a 4-hour live test.
+    </div>
+    <svg viewBox="0 0 820 295" class="fig-svg" role="img" aria-label="Liquidity pool pass rates and live on-chain fee yields">
+<text x="14" y="20" class="svg-panel-title">A. Share of hedged pools passing strict 6-month tests</text>
+<line x1="188" y1="42" x2="188" y2="242" class="svg-axis"/>
+<text x="180" y="66.0" text-anchor="end" class="svg-lbl">Bitcoin / Ethereum pools</text>
+<rect x="188" y="54.0" width="102.2" height="16" rx="2" fill="var(--blue)"/>
+<text x="296.2" y="66.0" class="svg-ax">82% passed (9 of 11)</text>
+<text x="180" y="106.0" text-anchor="end" class="svg-lbl">Major coin / Dollar pools</text>
+<rect x="188" y="94.0" width="63.9" height="16" rx="2" fill="var(--blue)"/>
+<text x="257.9" y="106.0" class="svg-ax">51% passed (23 of 45)</text>
+<text x="180" y="146.0" text-anchor="end" class="svg-lbl">Stablecoin &amp; gold peg pools</text>
+<rect x="188" y="134.0" width="10.4" height="16" rx="2" fill="var(--muted-bar)"/>
+<text x="204.4" y="146.0" class="svg-ax">8% passed (below T-bills)</text>
+<text x="180" y="186.0" text-anchor="end" class="svg-lbl">Altcoin pools (DeFi &amp; small)</text>
+<rect x="188" y="174.0" width="5.2" height="16" rx="2" fill="var(--red)"/>
+<text x="199.2" y="186.0" class="svg-ax">4% passed (1 of 24)</text>
+<text x="180" y="226.0" text-anchor="end" class="svg-lbl">Live dynamic-fee pools</text>
+<rect x="188" y="214.0" width="2.0" height="16" rx="2" fill="var(--red)"/>
+<text x="196.0" y="226.0" class="svg-ax">0% passed (0 of 4)</text>
+<line x1="448" y1="16" x2="448" y2="271" class="svg-grid"/>
+<text x="468" y="20" class="svg-panel-title">B. Live 4-hour on-chain swap fees (annualized)</text>
+<line x1="640" y1="42" x2="640" y2="242" class="svg-axis"/>
+<text x="632" y="62.7" text-anchor="end" class="svg-lbl">Ethereum WBTC/USDC (0.30%)</text>
+<rect x="640" y="51.7" width="103.4" height="14" rx="2" fill="var(--blue)"/>
+<text x="749.4" y="62.7" class="svg-val" fill="var(--blue)">31.5% / yr</text>
+<text x="632" y="96.0" text-anchor="end" class="svg-lbl">Ethereum cbBTC/USDC (0.32%)</text>
+<rect x="640" y="85.0" width="80.4" height="14" rx="2" fill="var(--blue)"/>
+<text x="726.4" y="96.0" class="svg-val" fill="var(--blue)">24.5% / yr</text>
+<text x="632" y="129.3" text-anchor="end" class="svg-lbl">Arbitrum WETH/USDC (0.30%)</text>
+<rect x="640" y="118.3" width="73.3" height="14" rx="2" fill="var(--blue)"/>
+<text x="719.3" y="129.3" class="svg-val" fill="var(--blue)">22.3% / yr</text>
+<text x="632" y="162.7" text-anchor="end" class="svg-lbl">Ethereum WBTC/WETH (0.30%)</text>
+<rect x="640" y="151.7" width="55.0" height="14" rx="2" fill="var(--blue)"/>
+<text x="701.0" y="162.7" class="svg-val" fill="var(--blue)">16.8% / yr</text>
+<text x="632" y="196.0" text-anchor="end" class="svg-lbl">Base WETH/cbBTC (0.30%)</text>
+<rect x="640" y="185.0" width="54.5" height="14" rx="2" fill="var(--blue)"/>
+<text x="700.5" y="196.0" class="svg-val" fill="var(--blue)">16.6% / yr</text>
+<text x="632" y="229.3" text-anchor="end" class="svg-lbl">Base WETH/cbBTC (0.05%)</text>
+<rect x="640" y="218.3" width="21.0" height="14" rx="2" fill="var(--red)"/>
+<text x="667.0" y="229.3" class="svg-val" fill="var(--red)">6.4% / yr</text>
+<text x="410.0" y="285" text-anchor="middle" class="svg-ax-cap">Higher-fee 0.30% pools keep arbitrageurs from draining liquidity providers — earning 2.6× to 5× more live fees than 0.05% pools</text>
+</svg>
+    <figcaption>
+      Our top six multi-chain 0.30% and Bitcoin/Ethereum pools delivered +5.84% net annualized return over 6 months with just 0.34%
+      maximum drawdown (and +14.54% annualized in the volatile final month). Live on-chain testing across 477 consecutive 30-second
+      cycles ran with zero errors and accrued +19.67% annualized live fees before hedging drift.
+    </figcaption>
+  </figure>
+
+  <p>
+    Two sharp lessons stood out from the liquidity-pool sweep:
+  </p>
+
+  <ul>
+    <li>
+      <strong>Why 0.30% pools beat 0.05% pools — and why Bitcoin/Ethereum crosses shone:</strong>
+      On ultra-cheap 0.05% pools on fast layer-two networks, arbitrageurs continuously extract value faster than fees accumulate
+      (all four layer-two 0.05% major pools we initially tested lost −18% to −32% annualized). By contrast, <strong>0.30% pools</strong>
+      act as a speed bump that deters toxic flow while earning six times more per swap. Pairing Bitcoin against Ethereum cuts
+      rebalancing loss by 4× to 6× because the two assets usually move together, while shorting both futures keeps the portfolio
+      market-neutral.
+    </li>
+    <li>
+      <strong>Where statistical arbitrage actually worked:</strong>
+      When we moved the exact same slow mean-reversion idea off high-fee on-chain pools onto low-fee centralized perpetual futures
+      (0.05% to 0.10% round-trip), strict cointegrated pairs like Algorand/Hedera (+3.80% net in the final month) and
+      Immutable/Render (+4.34% net) went <strong>3 for 3</strong> — though a single unstopped regime break (−17.5% on Optimism/Render)
+      proved hard per-pair stop-losses are essential.
+    </li>
+  </ul>
+
+  <h2>5. Limitations Inherent in Our Design</h2>
+
+  <p>
+    Every empirical study is bounded by the tools and assumptions behind it. Before drawing sweeping conclusions from our numbers,
+    six real limitations in our setup need to be stated plainly:
+  </p>
+
+  <div class="lim-list">
+    <div class="lim-card">
+      <h4>1. Home network vs. colocated infrastructure</h4>
+      <p>
+        Our live bot ran over residential internet using public endpoints (423 ms median wire lag). A colocated server sitting
+        inside the same data center as Base or Hyperliquid sequencers with direct private relays would cut network latency by
+        roughly 50× to 100×, potentially making some of our 37 reverted routes winnable.
+      </p>
+    </div>
+    <div class="lim-card">
+      <h4>2. No private order-flow or builder deals</h4>
+      <p>
+        Professional on-chain arbitrageurs rarely compete blindly in public pools; they integrate directly with block builders,
+        private intent auctions, and wallet order-flow routers. Our bot competed strictly on public on-chain state.
+      </p>
+    </div>
+    <div class="lim-card">
+      <h4>3. Bar-level historical reconstruction</h4>
+      <p>
+        Our 2,321-pool historical study used 5-minute and 1-hour bars rather than exact transaction-by-transaction replay.
+        While we ran a dedicated one-second order-book check on futures and verified live on-chain fee contracts in a 4-hour
+        shadow run, multi-month exact intra-block slippage on thin pools could still be harsher than modeled.
+      </p>
+    </div>
+    <div class="lim-card">
+      <h4>4. A storm-heavy six-month window</h4>
+      <p>
+        82% of the $693 million in decoded on-chain liquidations occurred in just two turbulent months (June and November).
+        Strategies that thrive on volatility — such as 0.30% liquidity pools and cascade-gated momentum — naturally earn less
+        during prolonged flat summer regimes.
+      </p>
+    </div>
+    <div class="lim-card">
+      <h4>5. Shadow execution vs. live capital impact</h4>
+      <p>
+        Our 4-hour live liquidity-pool test read exact on-chain fee counters and live Hyperliquid order books, but did not
+        deploy real funds on-chain. Moving large capital ($100k+) into thin long-tail pools dilutes your own fee share and
+        increases rebalancing price impact.
+      </p>
+    </div>
+    <div class="lim-card">
+      <h4>6. Unmodeled smart-contract &amp; funding-regime tail risk</h4>
+      <p>
+        During our 4-hour live test, short futures funding briefly flipped negative (−1.8% annualized), meaning hedged liquidity
+        providers paid funding rather than collecting it. Extended negative funding or smart-contract exploits remain real
+        risks not captured by a six-month historical sample.
+      </p>
+    </div>
+  </div>
+
+  <h2>6. Conclusions: What This Means for On-Chain Arbitrage</h2>
+
+  <table class="clean-tbl">
+    <thead>
+      <tr>
+        <th>Approach</th>
+        <th>What Happened in Our Tests</th>
+        <th>Bottom Line</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Instant atomic on-chain arbitrage</strong></td>
+        <td>0 of 37 live broadcasts won; 423 ms network lag vs. 200 ms blocks</td>
+        <td><span class="pill-no">Not viable without colocation</span></td>
+      </tr>
+      <tr>
+        <td><strong>Sub-2-second liquidation-wave futures</strong></td>
+        <td>+0.07% to +0.25% net at 1–2s on liquid coins; negative by 15s</td>
+        <td><span class="pill-ok">Viable only via dedicated fast feeds</span></td>
+      </tr>
+      <tr>
+        <td><strong>Long-tail on-chain convergence trading</strong></td>
+        <td>Real gross gaps exist (100% daily catch-up), but 0.64%+ pool fees wipe out takers</td>
+        <td><span class="pill-no">Fee-blocked for taker bots</span></td>
+      </tr>
+      <tr>
+        <td><strong>Hedged 0.30% &amp; Bitcoin/Ethereum LPing</strong></td>
+        <td>+5.84% net (0.34% max drawdown) over 6m; +19.7% live on-chain fees</td>
+        <td><span class="pill-ok">Actionable, scalable, latency-insensitive</span></td>
+      </tr>
+      <tr>
+        <td><strong>Low-fee futures statistical arbitrage</strong></td>
+        <td>Strict mean-reverting pairs went 3 for 3 (+3.26% net) in unseen final month</td>
+        <td><span class="pill-ok">Actionable with hard stop-losses</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    So — <strong>does the long tail still hide low-hanging fruit?</strong>
+  </p>
+
+  <p>
+    The honest answer is that <strong>the long tail is inefficient, but it is not free</strong>. Decentralized markets are no longer
+    an amateur playground where a clean script running from a laptop can casually sweep risk-free arbitrage profits out of obscure
+    pools. Anywhere a gap is large enough to clear pool fees, colocated bots with millisecond connections already own the instant
+    trade. Anywhere a gap is too slow or too noisy for those bots to care, the pool’s own 0.30%–1.00% swap fee acts as an invisible
+    tollbooth that turns a taker’s gross profit into a net loss.
+  </p>
+
+  <p>
+    For an independent quantitative builder without institutional colocation, the highest-leverage conclusion is to
+    <strong>stop fighting the latency and fee walls head-on, and instead align with them</strong>:
+  </p>
+
+  <ol>
+    <li>
+      <strong>Collect the fee moat instead of paying it:</strong>
+      Concentrate market-neutral liquidity in high-fee (0.30%) major and Bitcoin/Ethereum pools where arbitrageurs are slowed down
+      and swap fees outpace rebalancing losses, tightening futures hedges automatically whenever live on-chain liquidation walls build.
+    </li>
+    <li>
+      <strong>Harvest slow cross-market inefficiencies on low-fee venues:</strong>
+      Use on-chain activity (such as lending liquidations and pool buying pressure) as an early-warning signal, but execute slower
+      statistical convergence trades on low-fee futures exchanges using limit orders and hard stop-losses.
+    </li>
+    <li>
+      <strong>Only enter the speed race where you own the infrastructure:</strong>
+      If you want sub-second arbitrage or liquidation-cascade momentum, treat network proximity, private relays, and order-book
+      spreads as the primary engineering problem — because code speed alone cannot overcome 400 milliseconds of geography.
+    </li>
+  </ol>
+
+  <footer class="post-footer">
+    <div>Empirical data: 2,452 live bot logs · 2,321 Uniswap pools (160M+ swaps) · 50 Binance futures · $693M DeFi liquidations</div>
+    <div>All historical strategies evaluated strictly out-of-sample on an untouched 31-day holdout</div>
+  </footer>
+</article>
+
+<script>
+(() => {
+  const prog = document.getElementById('prog');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : '0%';
+  });
+  const btn = document.getElementById('btn-theme');
+  btn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    btn.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+  });
+})();
+</script>
+</body>
+</html>

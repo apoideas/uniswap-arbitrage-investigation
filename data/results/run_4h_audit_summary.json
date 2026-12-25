@@ -1,0 +1,115 @@
+{
+  "window_utc": "2026-12-09T03:04:19.669542+00:00 -> 2026-12-09T07:04:21.757722+00:00",
+  "elapsed_hours": 4.0006,
+  "cycles_total": 477,
+  "errors": 0,
+  "trades_count": 2,
+  "rebalances": 0,
+  "cascade_triggers": 11,
+  "market_context": {
+    "btc_start": 47017.0,
+    "btc_end": 47682.0,
+    "btc_ret_pct": 1.414,
+    "btc_range_pct": 1.929,
+    "btc_ann_rv_pct": 49.5,
+    "eth_start": 1413.9,
+    "eth_end": 1418.2,
+    "eth_ret_pct": 0.304,
+    "eth_range_pct": 1.548,
+    "eth_ann_rv_pct": 59.6
+  },
+  "pnl_decomposition_usd": {
+    "initial_capital": 100000.0,
+    "init_hedge_cost_usd": 24.1029,
+    "nav_after_init": 99975.9,
+    "nav_end": 99968.7,
+    "operating_pnl_4h_usd": -7.2,
+    "exact_onchain_fees_4h_usd": 8.9812,
+    "hl_funding_4h_usd": -0.8302,
+    "lvr_and_gamma_4h_usd": -15.351,
+    "extra_hedge_rebal_costs_usd": 0.0,
+    "operating_ann_apr_pct": -15.77,
+    "fee_ann_apr_total_eq_pct": 19.67,
+    "fee_ann_apr_deployed_lp_pct": 26.22,
+    "funding_ann_apr_pct": -1.82,
+    "lvr_gamma_ann_apr_pct": -33.61,
+    "max_dd_pct": 0.0109,
+    "nav_min": 99968.38,
+    "nav_max": 99979.31,
+    "end_residual_delta_usd": {
+      "BTC": -2245.8,
+      "ETH": 1573.92
+    }
+  },
+  "per_pool": [
+    {
+      "pool": "base:v3:WETH/cbBTC:5bp",
+      "in_range_pct": 100.0,
+      "fees_4h_usd": 0.4856,
+      "ann_fee_apr_on_pool_eq_pct": 6.38,
+      "ann_fee_apr_on_pool_lp_pct": 8.51,
+      "lp_val_end": 12604.32,
+      "rebal": 0
+    },
+    {
+      "pool": "base:v3:WETH/cbBTC:30bp",
+      "in_range_pct": 100.0,
+      "fees_4h_usd": 1.2631,
+      "ann_fee_apr_on_pool_eq_pct": 16.59,
+      "ann_fee_apr_on_pool_lp_pct": 22.13,
+      "lp_val_end": 12603.55,
+      "rebal": 0
+    },
+    {
+      "pool": "ethereum:v3:WBTC/WETH:30bp",
+      "in_range_pct": 100.0,
+      "fees_4h_usd": 1.2752,
+      "ann_fee_apr_on_pool_eq_pct": 16.75,
+      "ann_fee_apr_on_pool_lp_pct": 22.34,
+      "lp_val_end": 12603.58,
+      "rebal": 0
+    },
+    {
+      "pool": "arbitrum:v3:WETH/USDC:30bp",
+      "in_range_pct": 100.0,
+      "fees_4h_usd": 1.6986,
+      "ann_fee_apr_on_pool_eq_pct": 22.32,
+      "ann_fee_apr_on_pool_lp_pct": 29.76,
+      "lp_val_end": 12519.0,
+      "rebal": 0
+    },
+    {
+      "pool": "ethereum:v3:WBTC/USDC:30bp",
+      "in_range_pct": 100.0,
+      "fees_4h_usd": 2.3953,
+      "ann_fee_apr_on_pool_eq_pct": 31.47,
+      "ann_fee_apr_on_pool_lp_pct": 41.96,
+      "lp_val_end": 12586.02,
+      "rebal": 0
+    },
+    {
+      "pool": "ethereum:v4:USDC/cbBTC:32.3bp",
+      "in_range_pct": 100.0,
+      "fees_4h_usd": 1.8634,
+      "ann_fee_apr_on_pool_eq_pct": 24.48,
+      "ann_fee_apr_on_pool_lp_pct": 32.64,
+      "lp_val_end": 12586.02,
+      "rebal": 0
+    }
+  ],
+  "cascade_radar": {
+    "z_min": 0.51,
+    "z_median": 0.6,
+    "z_max": 2.5,
+    "morpho_imminent_min_m": 16.96,
+    "morpho_imminent_max_m": 17.0
+  },
+  "ops_health": {
+    "fast_tick_p50_ms": 1568.0,
+    "fast_tick_p95_ms": 1869.0,
+    "radar_tick_p50_ms": 12115.0,
+    "peak_rss_mb": 377.0,
+    "min_rss_mb": 377.0,
+    "disk_footprint_kb": 658.8
+  }
+}

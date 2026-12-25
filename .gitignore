@@ -1,0 +1,23 @@
+# Secrets & credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*secret*
+*credential*
+_colab_pull_*.py
+
+# Databases, raw data shards & local caches
+*.sqlite
+*.sqlite3
+*.parquet
+*.npz
+data/raw/
+data/athena_ledger.jsonl
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store

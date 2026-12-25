@@ -1,0 +1,5547 @@
+{
+  "study": "1-Hour Non-Obvious Correlation & Long-Tail Opportunity Discovery",
+  "device": "Apple Silicon Accelerate BLAS (Local)",
+  "elapsed_sec": 1.1,
+  "n_markets": 1089,
+  "n_cex": 50,
+  "n_dex": 1039,
+  "by_chain": {
+    "binance": 50,
+    "arbitrum": 113,
+    "ethereum": 625,
+    "base": 301
+  },
+  "by_protocol": {
+    "perp": 50,
+    "v3": 438,
+    "v4": 391,
+    "v2": 210
+  },
+  "hours": {
+    "train_m1_m4": 2928,
+    "val_m5": 720,
+    "holdout_m6": 744
+  },
+  "opp1_hidden_twins": {
+    "n_pairs_tested": 592416,
+    "n_discovered_m1_m5": 5398,
+    "top100_retention_m6_pct": 96.0,
+    "shuffle_lie_detector_max_abs_r": 0.1113,
+    "top_cross_asset_twins": [
+      {
+        "market_a": "Ethereum V3 XAUt/USDT (5bp)",
+        "market_b": "Ethereum V3 PAXG/USDC (5bp)",
+        "raw_a": "dex:ethereum:v3:XAUt/USDT:5bp:0x654605",
+        "raw_b": "dex:ethereum:v3:PAXG/USDC:5bp:0x5ae13b",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "XAUt",
+        "asset_b": "PAXG",
+        "tvl_min_usd": 2071884.0,
+        "fee_gap_bp": 0.0,
+        "category": "Tokenized Gold Parity",
+        "r_train": 0.99,
+        "r_val_m5": 0.977,
+        "r_holdout_m6": 0.924,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 WETH/T_BAA5CC (30bp)",
+        "market_b": "Ethereum V3 MORPHO/WETH (30bp)",
+        "raw_a": "dex:base:v3:WETH/T_BAA5CC:30bp:0x2f42df",
+        "raw_b": "dex:ethereum:v3:MORPHO/WETH:30bp:0xc8219b",
+        "chain_a": "base",
+        "chain_b": "ethereum",
+        "asset_a": "T_BAA5CC",
+        "asset_b": "MORPHO",
+        "tvl_min_usd": 94433.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.966,
+        "r_val_m5": 0.976,
+        "r_holdout_m6": 0.874,
+        "fdr_q_m6": 1.6e-292,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 AAVE/WETH (30bp)",
+        "market_b": "Base V3 WETH/T_63706E (30bp)",
+        "raw_a": "dex:ethereum:v3:AAVE/WETH:30bp:0x5ab53e",
+        "raw_b": "dex:base:v3:WETH/T_63706E:30bp:0x2e8651",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "asset_a": "AAVE",
+        "asset_b": "T_63706E",
+        "tvl_min_usd": 172409.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.932,
+        "r_val_m5": 0.959,
+        "r_holdout_m6": 0.78,
+        "fdr_q_m6": 4.02e-175,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 EURC/USDC (5bp)",
+        "market_b": "Ethereum V3 EURCV/USDC (5bp)",
+        "raw_a": "dex:ethereum:v3:EURC/USDC:5bp:0x95dbb3",
+        "raw_b": "dex:ethereum:v3:EURCV/USDC:5bp:0x1f1959",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "EURC",
+        "asset_b": "EURCV",
+        "tvl_min_usd": 3335187.0,
+        "fee_gap_bp": 0.0,
+        "category": "Hidden Cross-Asset Twin",
+        "r_train": 0.894,
+        "r_val_m5": 0.936,
+        "r_holdout_m6": 0.912,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 USDC/T_9E6A46 (30bp)",
+        "market_b": "Arbitrum V4 WBTC/USDC (30bp)",
+        "raw_a": "dex:base:v3:USDC/T_9E6A46:30bp:0xd364eb",
+        "raw_b": "dex:arbitrum:v4:WBTC/USDC:30bp:0x70bf44",
+        "chain_a": "base",
+        "chain_b": "arbitrum",
+        "asset_a": "T_9E6A46",
+        "asset_b": "BTC",
+        "tvl_min_usd": 308815.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.855,
+        "r_val_m5": 0.895,
+        "r_holdout_m6": 0.913,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 WETH/T_ACFE60 (100bp)",
+        "market_b": "Base V3 WETH/DIEM (100bp)",
+        "raw_a": "dex:base:v3:WETH/T_ACFE60:100bp:0x1d2bdb",
+        "raw_b": "dex:base:v3:WETH/DIEM:100bp:0x80d995",
+        "chain_a": "base",
+        "chain_b": "base",
+        "asset_a": "T_ACFE60",
+        "asset_b": "DIEM",
+        "tvl_min_usd": 154561.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.837,
+        "r_val_m5": 0.9,
+        "r_holdout_m6": 0.9,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 EURC/USDC (5bp)",
+        "market_b": "Base V3 T_60A3E3/USDC (5bp)",
+        "raw_a": "dex:ethereum:v3:EURC/USDC:5bp:0x95dbb3",
+        "raw_b": "dex:base:v3:T_60A3E3/USDC:5bp:0x7279c0",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "asset_a": "EURC",
+        "asset_b": "T_60A3E3",
+        "tvl_min_usd": 76808.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.79,
+        "r_val_m5": 0.794,
+        "r_holdout_m6": 0.836,
+        "fdr_q_m6": 5.13e-234,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance SOL Perp",
+        "market_b": "Base V3 JitoSOL/cbBTC (1bp)",
+        "raw_a": "cex_perp:SOL",
+        "raw_b": "dex:base:v3:JitoSOL/cbBTC:1bp:0xe2b8c3",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "SOL",
+        "asset_b": "JitoSOL",
+        "tvl_min_usd": 11418300.0,
+        "fee_gap_bp": 1.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.788,
+        "r_val_m5": 0.885,
+        "r_holdout_m6": 0.882,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 ETH/USDC (30bp)",
+        "market_b": "Arbitrum V3 WBTC/USDC (30bp)",
+        "raw_a": "dex:ethereum:v4:ETH/USDC:30bp:0xdce639",
+        "raw_b": "dex:arbitrum:v3:WBTC/USDC:30bp:0x6985cb",
+        "chain_a": "ethereum",
+        "chain_b": "arbitrum",
+        "asset_a": "ETH",
+        "asset_b": "BTC",
+        "tvl_min_usd": 217211.0,
+        "fee_gap_bp": 0.0,
+        "category": "Hidden Cross-Asset Twin",
+        "r_train": 0.782,
+        "r_val_m5": 0.785,
+        "r_holdout_m6": 0.698,
+        "fdr_q_m6": 4.96e-119,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance TAO Perp",
+        "market_b": "Ethereum V3 wTAO/WETH (30bp)",
+        "raw_a": "cex_perp:TAO",
+        "raw_b": "dex:ethereum:v3:wTAO/WETH:30bp:0x2982d3",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "TAO",
+        "asset_b": "wTAO",
+        "tvl_min_usd": 326649.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.78,
+        "r_val_m5": 0.849,
+        "r_holdout_m6": 0.195,
+        "fdr_q_m6": 2.15e-05,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V2 NPC/WETH (30bp)",
+        "market_b": "Base V2 WETH/T_B166E8 (30bp)",
+        "raw_a": "dex:ethereum:v2:NPC/WETH:30bp:0x69c7bd",
+        "raw_b": "dex:base:v2:WETH/T_B166E8:30bp:0x3f413f",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "asset_a": "NPC",
+        "asset_b": "T_B166E8",
+        "tvl_min_usd": 539114.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.753,
+        "r_val_m5": 0.793,
+        "r_holdout_m6": 0.74,
+        "fdr_q_m6": 7.53e-145,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 EURCV/USDC (5bp)",
+        "market_b": "Base V3 T_60A3E3/USDC (5bp)",
+        "raw_a": "dex:ethereum:v3:EURCV/USDC:5bp:0x1f1959",
+        "raw_b": "dex:base:v3:T_60A3E3/USDC:5bp:0x7279c0",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "asset_a": "EURCV",
+        "asset_b": "T_60A3E3",
+        "tvl_min_usd": 76808.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.716,
+        "r_val_m5": 0.747,
+        "r_holdout_m6": 0.791,
+        "fdr_q_m6": 8.35e-185,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 UNI/USDC (30bp)",
+        "market_b": "Base V3 WETH/T_C3DE83 (100bp)",
+        "raw_a": "dex:ethereum:v3:UNI/USDC:30bp:0xd0fc8b",
+        "raw_b": "dex:base:v3:WETH/T_C3DE83:100bp:0xab365f",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "asset_a": "UNI",
+        "asset_b": "T_C3DE83",
+        "tvl_min_usd": 177402.0,
+        "fee_gap_bp": 70.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.715,
+        "r_val_m5": 0.75,
+        "r_holdout_m6": 0.212,
+        "fdr_q_m6": 1.21e-06,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 ETH/USDC (30bp)",
+        "market_b": "Base V3 USDC/T_9E6A46 (30bp)",
+        "raw_a": "dex:ethereum:v4:ETH/USDC:30bp:0xdce639",
+        "raw_b": "dex:base:v3:USDC/T_9E6A46:30bp:0xd364eb",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "asset_a": "ETH",
+        "asset_b": "T_9E6A46",
+        "tvl_min_usd": 2624568.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.739,
+        "r_val_m5": 0.711,
+        "r_holdout_m6": 0.641,
+        "fdr_q_m6": 2.29e-92,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 MOR/WETH (30bp)",
+        "market_b": "Base V3 WETH/T_7431AD (30bp)",
+        "raw_a": "dex:arbitrum:v3:MOR/WETH:30bp:0xe5cf22",
+        "raw_b": "dex:base:v3:WETH/T_7431AD:30bp:0x37ecd4",
+        "chain_a": "arbitrum",
+        "chain_b": "base",
+        "asset_a": "MOR",
+        "asset_b": "T_7431AD",
+        "tvl_min_usd": 52434.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.708,
+        "r_val_m5": 0.855,
+        "r_holdout_m6": 0.384,
+        "fdr_q_m6": 9.19e-26,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance ADA Perp",
+        "market_b": "Base V3 WETH/uADA (30bp)",
+        "raw_a": "cex_perp:ADA",
+        "raw_b": "dex:base:v3:WETH/uADA:30bp:0xd52ad6",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "ADA",
+        "asset_b": "uADA",
+        "tvl_min_usd": 189881.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.683,
+        "r_val_m5": 0.773,
+        "r_holdout_m6": 0.292,
+        "fdr_q_m6": 8.29e-14,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance XRP Perp",
+        "market_b": "Base V3 uXRP/WETH (30bp)",
+        "raw_a": "cex_perp:XRP",
+        "raw_b": "dex:base:v3:uXRP/WETH:30bp:0xc8da14",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "XRP",
+        "asset_b": "uXRP",
+        "tvl_min_usd": 875781.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.658,
+        "r_val_m5": 0.766,
+        "r_holdout_m6": 0.645,
+        "fdr_q_m6": 5.48e-94,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance RENDER Perp",
+        "market_b": "Ethereum V3 RNDR/WETH (30bp)",
+        "raw_a": "cex_perp:RENDER",
+        "raw_b": "dex:ethereum:v3:RNDR/WETH:30bp:0x4628a0",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "RENDER",
+        "asset_b": "RNDR",
+        "tvl_min_usd": 190132.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.652,
+        "r_val_m5": 0.74,
+        "r_holdout_m6": 0.683,
+        "fdr_q_m6": 1.72e-111,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 SKY/WETH (30bp)",
+        "market_b": "Ethereum V2 MKR/WETH (30bp)",
+        "raw_a": "dex:ethereum:v3:SKY/WETH:30bp:0x764510",
+        "raw_b": "dex:ethereum:v2:MKR/WETH:30bp:0xc2adda",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "SKY",
+        "asset_b": "MKR",
+        "tvl_min_usd": 1111612.0,
+        "fee_gap_bp": 0.0,
+        "category": "Hidden Cross-Asset Twin",
+        "r_train": 0.65,
+        "r_val_m5": 0.816,
+        "r_holdout_m6": 0.666,
+        "fdr_q_m6": 2.53e-103,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance DOGE Perp",
+        "market_b": "Base V3 uDOGE/WETH (30bp)",
+        "raw_a": "cex_perp:DOGE",
+        "raw_b": "dex:base:v3:uDOGE/WETH:30bp:0x84a8fe",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "DOGE",
+        "asset_b": "uDOGE",
+        "tvl_min_usd": 233685.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.625,
+        "r_val_m5": 0.79,
+        "r_holdout_m6": 0.486,
+        "fdr_q_m6": 1.11e-44,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 ETH/USDC (30bp)",
+        "market_b": "Base V4 ETH/T_60A3E3 (30bp)",
+        "raw_a": "dex:ethereum:v4:ETH/USDC:30bp:0xdce639",
+        "raw_b": "dex:base:v4:ETH/T_60A3E3:30bp:0x487192",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "asset_a": "ETH",
+        "asset_b": "T_60A3E3",
+        "tvl_min_usd": 59091.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": -0.663,
+        "r_val_m5": -0.614,
+        "r_holdout_m6": -0.562,
+        "fdr_q_m6": 1.58e-64,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 ETH/XYO (30bp)",
+        "market_b": "Ethereum V4 ETH/XL1 (30bp)",
+        "raw_a": "dex:ethereum:v4:ETH/XYO:30bp:0x3485ad",
+        "raw_b": "dex:ethereum:v4:ETH/XL1:30bp:0xb32710",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "XYO",
+        "asset_b": "XL1",
+        "tvl_min_usd": 57922.0,
+        "fee_gap_bp": 0.0,
+        "category": "Hidden Cross-Asset Twin",
+        "r_train": 0.643,
+        "r_val_m5": 0.597,
+        "r_holdout_m6": 0.168,
+        "fdr_q_m6": 0.000973,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 RSR/WETH (30bp)",
+        "market_b": "Base V3 WETH/T_AB3645 (100bp)",
+        "raw_a": "dex:ethereum:v3:RSR/WETH:30bp:0x32d925",
+        "raw_b": "dex:base:v3:WETH/T_AB3645:100bp:0x11e26b",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "asset_a": "RSR",
+        "asset_b": "T_AB3645",
+        "tvl_min_usd": 59669.0,
+        "fee_gap_bp": 70.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.594,
+        "r_val_m5": 0.823,
+        "r_holdout_m6": 0.796,
+        "fdr_q_m6": 2.52e-189,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 WBTC/USDC (30bp)",
+        "market_b": "Base V4 ETH/T_60A3E3 (30bp)",
+        "raw_a": "dex:arbitrum:v3:WBTC/USDC:30bp:0x6985cb",
+        "raw_b": "dex:base:v4:ETH/T_60A3E3:30bp:0x487192",
+        "chain_a": "arbitrum",
+        "chain_b": "base",
+        "asset_a": "BTC",
+        "asset_b": "T_60A3E3",
+        "tvl_min_usd": 59091.0,
+        "fee_gap_bp": 0.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": -0.586,
+        "r_val_m5": -0.591,
+        "r_holdout_m6": -0.58,
+        "fdr_q_m6": 5.45e-70,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 ETH/BOLD (30bp)",
+        "market_b": "Ethereum V3 ZCHF/WETH (30bp)",
+        "raw_a": "dex:ethereum:v4:ETH/BOLD:30bp:0x695a5f",
+        "raw_b": "dex:ethereum:v3:ZCHF/WETH:30bp:0x79dc83",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "BOLD",
+        "asset_b": "ZCHF",
+        "tvl_min_usd": 166336.0,
+        "fee_gap_bp": 0.0,
+        "category": "Hidden Cross-Asset Twin",
+        "r_train": 0.664,
+        "r_val_m5": 0.583,
+        "r_holdout_m6": 0.637,
+        "fdr_q_m6": 9.6e-91,
+        "retained_m6": true
+      }
+    ],
+    "top_cross_chain_same_token": [
+      {
+        "market_a": "Binance ARB Perp",
+        "market_b": "Arbitrum V3 WETH/ARB (5bp)",
+        "raw_a": "cex_perp:ARB",
+        "raw_b": "dex:arbitrum:v3:WETH/ARB:5bp:0xc6f780",
+        "chain_a": "binance",
+        "chain_b": "arbitrum",
+        "asset_a": "ARB",
+        "asset_b": "ARB",
+        "tvl_min_usd": 1452017.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.996,
+        "r_val_m5": 0.998,
+        "r_holdout_m6": 0.989,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance ARB Perp",
+        "market_b": "Arbitrum V3 ARB/USDC.e (5bp)",
+        "raw_a": "cex_perp:ARB",
+        "raw_b": "dex:arbitrum:v3:ARB/USDC.e:5bp:0xcda53b",
+        "chain_a": "binance",
+        "chain_b": "arbitrum",
+        "asset_a": "ARB",
+        "asset_b": "ARB",
+        "tvl_min_usd": 152420.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.994,
+        "r_val_m5": 0.997,
+        "r_holdout_m6": 0.994,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance VIRTUAL Perp",
+        "market_b": "Base V3 VIRTUAL/WETH (5bp)",
+        "raw_a": "cex_perp:VIRTUAL",
+        "raw_b": "dex:base:v3:VIRTUAL/WETH:5bp:0x9c087e",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "VIRTUAL",
+        "asset_b": "VIRTUAL",
+        "tvl_min_usd": 412245.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.993,
+        "r_val_m5": 0.995,
+        "r_holdout_m6": 0.977,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance PENDLE Perp",
+        "market_b": "Arbitrum V3 PENDLE/WETH (5bp)",
+        "raw_a": "cex_perp:PENDLE",
+        "raw_b": "dex:arbitrum:v3:PENDLE/WETH:5bp:0xb08a87",
+        "chain_a": "binance",
+        "chain_b": "arbitrum",
+        "asset_a": "PENDLE",
+        "asset_b": "PENDLE",
+        "tvl_min_usd": 69406.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.989,
+        "r_val_m5": 0.992,
+        "r_holdout_m6": 0.946,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance AAVE Perp",
+        "market_b": "Ethereum V3 AAVE/WETH (5bp)",
+        "raw_a": "cex_perp:AAVE",
+        "raw_b": "dex:ethereum:v3:AAVE/WETH:5bp:0x4674ab",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "AAVE",
+        "asset_b": "AAVE",
+        "tvl_min_usd": 311692.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.991,
+        "r_val_m5": 0.989,
+        "r_holdout_m6": 0.801,
+        "fdr_q_m6": 2.06e-194,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance LDO Perp",
+        "market_b": "Ethereum V3 LDO/WETH (5bp)",
+        "raw_a": "cex_perp:LDO",
+        "raw_b": "dex:ethereum:v3:LDO/WETH:5bp:0xcfecc1",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "LDO",
+        "asset_b": "LDO",
+        "tvl_min_usd": 281742.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.982,
+        "r_val_m5": 0.985,
+        "r_holdout_m6": 0.657,
+        "fdr_q_m6": 2.94e-99,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 CRV/WETH (30bp)",
+        "market_b": "Ethereum V3 WETH/CRV (30bp)",
+        "raw_a": "dex:arbitrum:v3:CRV/WETH:30bp:0xa95b0f",
+        "raw_b": "dex:ethereum:v3:WETH/CRV:30bp:0x919fa9",
+        "chain_a": "arbitrum",
+        "chain_b": "ethereum",
+        "asset_a": "CRV",
+        "asset_b": "CRV",
+        "tvl_min_usd": 255384.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.978,
+        "r_val_m5": 0.977,
+        "r_holdout_m6": 0.736,
+        "fdr_q_m6": 7.39e-142,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance LINK Perp",
+        "market_b": "Ethereum V3 LINK/WETH (5bp)",
+        "raw_a": "cex_perp:LINK",
+        "raw_b": "dex:ethereum:v3:LINK/WETH:5bp:0x5d4f3c",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "LINK",
+        "asset_b": "LINK",
+        "tvl_min_usd": 346663.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.974,
+        "r_val_m5": 0.985,
+        "r_holdout_m6": 0.953,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 PENDLE/WETH (30bp)",
+        "market_b": "Ethereum V3 PENDLE/WETH (30bp)",
+        "raw_a": "dex:arbitrum:v3:PENDLE/WETH:30bp:0xdbaeb7",
+        "raw_b": "dex:ethereum:v3:PENDLE/WETH:30bp:0x57af95",
+        "chain_a": "arbitrum",
+        "chain_b": "ethereum",
+        "asset_a": "PENDLE",
+        "asset_b": "PENDLE",
+        "tvl_min_usd": 291066.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.971,
+        "r_val_m5": 0.976,
+        "r_holdout_m6": 0.619,
+        "fdr_q_m6": 1.13e-83,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 WETH/USDC (30bp)",
+        "market_b": "Arbitrum V3 WETH/USDT (30bp)",
+        "raw_a": "dex:base:v3:WETH/USDC:30bp:0x6c561b",
+        "raw_b": "dex:arbitrum:v3:WETH/USDT:30bp:0xc82819",
+        "chain_a": "base",
+        "chain_b": "arbitrum",
+        "asset_a": "ETH",
+        "asset_b": "ETH",
+        "tvl_min_usd": 306406.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.974,
+        "r_val_m5": 0.97,
+        "r_holdout_m6": 0.976,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 WETH/USDC (30bp)",
+        "market_b": "Arbitrum V3 WETH/USDC (30bp)",
+        "raw_a": "dex:base:v3:WETH/USDC:30bp:0x6c561b",
+        "raw_b": "dex:arbitrum:v3:WETH/USDC:30bp:0xc473e2",
+        "chain_a": "base",
+        "chain_b": "arbitrum",
+        "asset_a": "ETH",
+        "asset_b": "ETH",
+        "tvl_min_usd": 5566763.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.975,
+        "r_val_m5": 0.968,
+        "r_holdout_m6": 0.976,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 WETH/USDC (30bp)",
+        "market_b": "Arbitrum V3 WETH/USDC.e (30bp)",
+        "raw_a": "dex:base:v3:WETH/USDC:30bp:0x6c561b",
+        "raw_b": "dex:arbitrum:v3:WETH/USDC.e:30bp:0x17c14d",
+        "chain_a": "base",
+        "chain_b": "arbitrum",
+        "asset_a": "ETH",
+        "asset_b": "ETH",
+        "tvl_min_usd": 196877.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.968,
+        "r_val_m5": 0.966,
+        "r_holdout_m6": 0.973,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 USDC/cbBTC (30bp)",
+        "market_b": "Arbitrum V3 WBTC/USDC (30bp)",
+        "raw_a": "dex:base:v3:USDC/cbBTC:30bp:0xec558e",
+        "raw_b": "dex:arbitrum:v3:WBTC/USDC:30bp:0x6985cb",
+        "chain_a": "base",
+        "chain_b": "arbitrum",
+        "asset_a": "BTC",
+        "asset_b": "BTC",
+        "tvl_min_usd": 217211.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.966,
+        "r_val_m5": 0.976,
+        "r_holdout_m6": 0.958,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 UNI/WETH (30bp)",
+        "market_b": "Arbitrum V3 WETH/UNI (30bp)",
+        "raw_a": "dex:ethereum:v3:UNI/WETH:30bp:0x1d4206",
+        "raw_b": "dex:arbitrum:v3:WETH/UNI:30bp:0xc24f7d",
+        "chain_a": "ethereum",
+        "chain_b": "arbitrum",
+        "asset_a": "UNI",
+        "asset_b": "UNI",
+        "tvl_min_usd": 314837.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.968,
+        "r_val_m5": 0.966,
+        "r_holdout_m6": 0.874,
+        "fdr_q_m6": 3.22e-292,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 PENDLE/WETH (30bp)",
+        "market_b": "Arbitrum V4 ETH/PENDLE (30bp)",
+        "raw_a": "dex:ethereum:v3:PENDLE/WETH:30bp:0x57af95",
+        "raw_b": "dex:arbitrum:v4:ETH/PENDLE:30bp:0x1b2c9a",
+        "chain_a": "ethereum",
+        "chain_b": "arbitrum",
+        "asset_a": "PENDLE",
+        "asset_b": "PENDLE",
+        "tvl_min_usd": 183848.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.966,
+        "r_val_m5": 0.973,
+        "r_holdout_m6": 0.586,
+        "fdr_q_m6": 5.19e-72,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V4 WBTC/USDC (30bp)",
+        "market_b": "Base V4 USDC/cbBTC (30bp)",
+        "raw_a": "dex:arbitrum:v4:WBTC/USDC:30bp:0x70bf44",
+        "raw_b": "dex:base:v4:USDC/cbBTC:30bp:0x179492",
+        "chain_a": "arbitrum",
+        "chain_b": "base",
+        "asset_a": "BTC",
+        "asset_b": "BTC",
+        "tvl_min_usd": 308815.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.969,
+        "r_val_m5": 0.965,
+        "r_holdout_m6": 0.972,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V4 ETH/USDC (30bp)",
+        "market_b": "Arbitrum V4 ETH/USDC (30bp)",
+        "raw_a": "dex:base:v4:ETH/USDC:30bp:0xe07079",
+        "raw_b": "dex:arbitrum:v4:ETH/USDC:30bp:0x03df23",
+        "chain_a": "base",
+        "chain_b": "arbitrum",
+        "asset_a": "ETH",
+        "asset_b": "ETH",
+        "tvl_min_usd": 2203306.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.965,
+        "r_val_m5": 0.978,
+        "r_holdout_m6": 0.988,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 UNI/USDC (30bp)",
+        "market_b": "Arbitrum V3 USDC/UNI (30bp)",
+        "raw_a": "dex:ethereum:v4:UNI/USDC:30bp:0x9a5c1d",
+        "raw_b": "dex:arbitrum:v3:USDC/UNI:30bp:0x05477c",
+        "chain_a": "ethereum",
+        "chain_b": "arbitrum",
+        "asset_a": "UNI",
+        "asset_b": "UNI",
+        "tvl_min_usd": 85507.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.967,
+        "r_val_m5": 0.965,
+        "r_holdout_m6": 0.554,
+        "fdr_q_m6": 3.95e-62,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 WETH/USDC (30bp)",
+        "market_b": "Arbitrum V4 ETH/USDC (30bp)",
+        "raw_a": "dex:base:v3:WETH/USDC:30bp:0x6c561b",
+        "raw_b": "dex:arbitrum:v4:ETH/USDC:30bp:0x03df23",
+        "chain_a": "base",
+        "chain_b": "arbitrum",
+        "asset_a": "ETH",
+        "asset_b": "ETH",
+        "tvl_min_usd": 2203306.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.968,
+        "r_val_m5": 0.963,
+        "r_holdout_m6": 0.958,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 WBTC/USDT (30bp)",
+        "market_b": "Arbitrum V4 WBTC/USDC (30bp)",
+        "raw_a": "dex:ethereum:v4:WBTC/USDT:30bp:0x20c3a1",
+        "raw_b": "dex:arbitrum:v4:WBTC/USDC:30bp:0x70bf44",
+        "chain_a": "ethereum",
+        "chain_b": "arbitrum",
+        "asset_a": "BTC",
+        "asset_b": "BTC",
+        "tvl_min_usd": 308815.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.964,
+        "r_val_m5": 0.962,
+        "r_holdout_m6": 0.689,
+        "fdr_q_m6": 2.1e-114,
+        "retained_m6": true
+      }
+    ],
+    "top_cex_dex_twins": [
+      {
+        "market_a": "Binance AAVE Perp",
+        "market_b": "Base V3 WETH/T_63706E (30bp)",
+        "raw_a": "cex_perp:AAVE",
+        "raw_b": "dex:base:v3:WETH/T_63706E:30bp:0x2e8651",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "AAVE",
+        "asset_b": "T_63706E",
+        "tvl_min_usd": 172409.0,
+        "fee_gap_bp": 30.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.85,
+        "r_val_m5": 0.884,
+        "r_holdout_m6": 0.759,
+        "fdr_q_m6": 1.42e-158,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance SOL Perp",
+        "market_b": "Base V3 JitoSOL/cbBTC (1bp)",
+        "raw_a": "cex_perp:SOL",
+        "raw_b": "dex:base:v3:JitoSOL/cbBTC:1bp:0xe2b8c3",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "SOL",
+        "asset_b": "JitoSOL",
+        "tvl_min_usd": 11418300.0,
+        "fee_gap_bp": 1.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.788,
+        "r_val_m5": 0.885,
+        "r_holdout_m6": 0.882,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance TAO Perp",
+        "market_b": "Ethereum V3 wTAO/WETH (30bp)",
+        "raw_a": "cex_perp:TAO",
+        "raw_b": "dex:ethereum:v3:wTAO/WETH:30bp:0x2982d3",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "TAO",
+        "asset_b": "wTAO",
+        "tvl_min_usd": 326649.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.78,
+        "r_val_m5": 0.849,
+        "r_holdout_m6": 0.195,
+        "fdr_q_m6": 2.15e-05,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance TAO Perp",
+        "market_b": "Ethereum V4 ETH/wTAO (30bp)",
+        "raw_a": "cex_perp:TAO",
+        "raw_b": "dex:ethereum:v4:ETH/wTAO:30bp:0x358222",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "TAO",
+        "asset_b": "wTAO",
+        "tvl_min_usd": 127828.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.712,
+        "r_val_m5": 0.808,
+        "r_holdout_m6": 0.17,
+        "fdr_q_m6": 0.000798,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance ADA Perp",
+        "market_b": "Base V3 WETH/uADA (30bp)",
+        "raw_a": "cex_perp:ADA",
+        "raw_b": "dex:base:v3:WETH/uADA:30bp:0xd52ad6",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "ADA",
+        "asset_b": "uADA",
+        "tvl_min_usd": 189881.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.683,
+        "r_val_m5": 0.773,
+        "r_holdout_m6": 0.292,
+        "fdr_q_m6": 8.29e-14,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance TAO Perp",
+        "market_b": "Ethereum V3 wTAO/USDC (30bp)",
+        "raw_a": "cex_perp:TAO",
+        "raw_b": "dex:ethereum:v3:wTAO/USDC:30bp:0x08c83e",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "TAO",
+        "asset_b": "wTAO",
+        "tvl_min_usd": 57439.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.667,
+        "r_val_m5": 0.836,
+        "r_holdout_m6": 0.505,
+        "fdr_q_m6": 4.63e-49,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance XRP Perp",
+        "market_b": "Base V3 uXRP/WETH (30bp)",
+        "raw_a": "cex_perp:XRP",
+        "raw_b": "dex:base:v3:uXRP/WETH:30bp:0xc8da14",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "XRP",
+        "asset_b": "uXRP",
+        "tvl_min_usd": 875781.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.658,
+        "r_val_m5": 0.766,
+        "r_holdout_m6": 0.645,
+        "fdr_q_m6": 5.48e-94,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance RENDER Perp",
+        "market_b": "Ethereum V3 RNDR/WETH (30bp)",
+        "raw_a": "cex_perp:RENDER",
+        "raw_b": "dex:ethereum:v3:RNDR/WETH:30bp:0x4628a0",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "RENDER",
+        "asset_b": "RNDR",
+        "tvl_min_usd": 190132.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.652,
+        "r_val_m5": 0.74,
+        "r_holdout_m6": 0.683,
+        "fdr_q_m6": 1.72e-111,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance UNI Perp",
+        "market_b": "Base V3 WETH/T_C3DE83 (100bp)",
+        "raw_a": "cex_perp:UNI",
+        "raw_b": "dex:base:v3:WETH/T_C3DE83:100bp:0xab365f",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "UNI",
+        "asset_b": "T_C3DE83",
+        "tvl_min_usd": 177402.0,
+        "fee_gap_bp": 100.0,
+        "category": "Unmasked Bridged / Contract Token",
+        "r_train": 0.65,
+        "r_val_m5": 0.727,
+        "r_holdout_m6": 0.415,
+        "fdr_q_m6": 9.54e-31,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance DOGE Perp",
+        "market_b": "Base V3 uDOGE/WETH (30bp)",
+        "raw_a": "cex_perp:DOGE",
+        "raw_b": "dex:base:v3:uDOGE/WETH:30bp:0x84a8fe",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "DOGE",
+        "asset_b": "uDOGE",
+        "tvl_min_usd": 233685.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.625,
+        "r_val_m5": 0.79,
+        "r_holdout_m6": 0.486,
+        "fdr_q_m6": 1.11e-44,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance RENDER Perp",
+        "market_b": "Ethereum V2 RNDR/WETH (30bp)",
+        "raw_a": "cex_perp:RENDER",
+        "raw_b": "dex:ethereum:v2:RNDR/WETH:30bp:0xc0a6bb",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "RENDER",
+        "asset_b": "RNDR",
+        "tvl_min_usd": 331153.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.596,
+        "r_val_m5": 0.696,
+        "r_holdout_m6": 0.624,
+        "fdr_q_m6": 1.6e-85,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance XRP Perp",
+        "market_b": "Base V3 USDC/cbXRP (100bp)",
+        "raw_a": "cex_perp:XRP",
+        "raw_b": "dex:base:v3:USDC/cbXRP:100bp:0x3733cb",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "XRP",
+        "asset_b": "cbXRP",
+        "tvl_min_usd": 51604.0,
+        "fee_gap_bp": 100.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.57,
+        "r_val_m5": 0.543,
+        "r_holdout_m6": 0.364,
+        "fdr_q_m6": 8.29e-23,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance XLM Perp",
+        "market_b": "Base V3 uXLM/WETH (30bp)",
+        "raw_a": "cex_perp:XLM",
+        "raw_b": "dex:base:v3:uXLM/WETH:30bp:0x9140d1",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "XLM",
+        "asset_b": "uXLM",
+        "tvl_min_usd": 53208.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.754,
+        "r_val_m5": 0.494,
+        "r_holdout_m6": 0.163,
+        "fdr_q_m6": 0.00188,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance TAO Perp",
+        "market_b": "Ethereum V3 wTAO/USDC (100bp)",
+        "raw_a": "cex_perp:TAO",
+        "raw_b": "dex:ethereum:v3:wTAO/USDC:100bp:0xf763bb",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "TAO",
+        "asset_b": "wTAO",
+        "tvl_min_usd": 834098.0,
+        "fee_gap_bp": 100.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.474,
+        "r_val_m5": 0.517,
+        "r_holdout_m6": 0.284,
+        "fdr_q_m6": 5.1e-13,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance DOGE Perp",
+        "market_b": "Base V3 USDC/MEME.ssi (30bp)",
+        "raw_a": "cex_perp:DOGE",
+        "raw_b": "dex:base:v3:USDC/MEME.ssi:30bp:0x43f34a",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "DOGE",
+        "asset_b": "MEME.ssi",
+        "tvl_min_usd": 417483.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.461,
+        "r_val_m5": 0.557,
+        "r_holdout_m6": 0.286,
+        "fdr_q_m6": 3.54e-13,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance TAO Perp",
+        "market_b": "Ethereum V3 wTAO/WETH (100bp)",
+        "raw_a": "cex_perp:TAO",
+        "raw_b": "dex:ethereum:v3:wTAO/WETH:100bp:0x433a00",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "TAO",
+        "asset_b": "wTAO",
+        "tvl_min_usd": 2015884.0,
+        "fee_gap_bp": 100.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.436,
+        "r_val_m5": 0.479,
+        "r_holdout_m6": 0.034,
+        "fdr_q_m6": 1.0,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Binance SOL Perp",
+        "market_b": "Base V3 WETH/uSOL (30bp)",
+        "raw_a": "cex_perp:SOL",
+        "raw_b": "dex:base:v3:WETH/uSOL:30bp:0xab04a3",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "SOL",
+        "asset_b": "uSOL",
+        "tvl_min_usd": 435561.0,
+        "fee_gap_bp": 30.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.445,
+        "r_val_m5": 0.413,
+        "r_holdout_m6": 0.228,
+        "fdr_q_m6": 7.53e-08,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance XRP Perp",
+        "market_b": "Ethereum V3 WXRP/WETH (100bp)",
+        "raw_a": "cex_perp:XRP",
+        "raw_b": "dex:ethereum:v3:WXRP/WETH:100bp:0x27dbab",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "XRP",
+        "asset_b": "WXRP",
+        "tvl_min_usd": 161747.0,
+        "fee_gap_bp": 100.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.419,
+        "r_val_m5": 0.397,
+        "r_holdout_m6": 0.035,
+        "fdr_q_m6": 1.0,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Binance VIRTUAL Perp",
+        "market_b": "Base V3 NEUY/WETH (100bp)",
+        "raw_a": "cex_perp:VIRTUAL",
+        "raw_b": "dex:base:v3:NEUY/WETH:100bp:0xc1ff16",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "VIRTUAL",
+        "asset_b": "NEUY",
+        "tvl_min_usd": 76939.0,
+        "fee_gap_bp": 100.0,
+        "category": "Exchange-to-Pool Cross-Asset",
+        "r_train": 0.452,
+        "r_val_m5": 0.365,
+        "r_holdout_m6": 0.337,
+        "fdr_q_m6": 4.37e-19,
+        "retained_m6": true
+      }
+    ],
+    "top_all": [
+      {
+        "market_a": "Arbitrum V3 WETH/ARB (5bp)",
+        "market_b": "Arbitrum V3 ARB/USDC.e (5bp)",
+        "raw_a": "dex:arbitrum:v3:WETH/ARB:5bp:0xc6f780",
+        "raw_b": "dex:arbitrum:v3:ARB/USDC.e:5bp:0xcda53b",
+        "chain_a": "arbitrum",
+        "chain_b": "arbitrum",
+        "asset_a": "ARB",
+        "asset_b": "ARB",
+        "tvl_min_usd": 152420.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.997,
+        "r_val_m5": 0.999,
+        "r_holdout_m6": 0.991,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 USDC/T_ACFE60 (30bp)",
+        "market_b": "Base V4 USDC/T_ACFE60 (30bp)",
+        "raw_a": "dex:base:v3:USDC/T_ACFE60:30bp:0x67a110",
+        "raw_b": "dex:base:v4:USDC/T_ACFE60:30bp:0x363fe7",
+        "chain_a": "base",
+        "chain_b": "base",
+        "asset_a": "T_ACFE60",
+        "asset_b": "T_ACFE60",
+        "tvl_min_usd": 93897.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.997,
+        "r_val_m5": 0.997,
+        "r_holdout_m6": 0.994,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 PENDLE/USDT (30bp)",
+        "market_b": "Arbitrum V3 PENDLE/USDC (30bp)",
+        "raw_a": "dex:arbitrum:v3:PENDLE/USDT:30bp:0x50e7b9",
+        "raw_b": "dex:arbitrum:v3:PENDLE/USDC:30bp:0xc6af8e",
+        "chain_a": "arbitrum",
+        "chain_b": "arbitrum",
+        "asset_a": "PENDLE",
+        "asset_b": "PENDLE",
+        "tvl_min_usd": 188624.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.996,
+        "r_val_m5": 0.998,
+        "r_holdout_m6": 0.99,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance ARB Perp",
+        "market_b": "Arbitrum V3 WETH/ARB (5bp)",
+        "raw_a": "cex_perp:ARB",
+        "raw_b": "dex:arbitrum:v3:WETH/ARB:5bp:0xc6f780",
+        "chain_a": "binance",
+        "chain_b": "arbitrum",
+        "asset_a": "ARB",
+        "asset_b": "ARB",
+        "tvl_min_usd": 1452017.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.996,
+        "r_val_m5": 0.998,
+        "r_holdout_m6": 0.989,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance ARB Perp",
+        "market_b": "Arbitrum V3 ARB/USDC.e (5bp)",
+        "raw_a": "cex_perp:ARB",
+        "raw_b": "dex:arbitrum:v3:ARB/USDC.e:5bp:0xcda53b",
+        "chain_a": "binance",
+        "chain_b": "arbitrum",
+        "asset_a": "ARB",
+        "asset_b": "ARB",
+        "tvl_min_usd": 152420.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.994,
+        "r_val_m5": 0.997,
+        "r_holdout_m6": 0.994,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V4 USDC/T_ACFE60 (30bp)",
+        "market_b": "Base V4 T_ACFE60/cbBTC (30bp)",
+        "raw_a": "dex:base:v4:USDC/T_ACFE60:30bp:0x363fe7",
+        "raw_b": "dex:base:v4:T_ACFE60/cbBTC:30bp:0x36d704",
+        "chain_a": "base",
+        "chain_b": "base",
+        "asset_a": "T_ACFE60",
+        "asset_b": "T_ACFE60",
+        "tvl_min_usd": 65126.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.993,
+        "r_val_m5": 0.995,
+        "r_holdout_m6": 0.987,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance VIRTUAL Perp",
+        "market_b": "Base V3 VIRTUAL/WETH (5bp)",
+        "raw_a": "cex_perp:VIRTUAL",
+        "raw_b": "dex:base:v3:VIRTUAL/WETH:5bp:0x9c087e",
+        "chain_a": "binance",
+        "chain_b": "base",
+        "asset_a": "VIRTUAL",
+        "asset_b": "VIRTUAL",
+        "tvl_min_usd": 412245.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.993,
+        "r_val_m5": 0.995,
+        "r_holdout_m6": 0.977,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 USDC/T_ACFE60 (30bp)",
+        "market_b": "Base V4 T_ACFE60/cbBTC (30bp)",
+        "raw_a": "dex:base:v3:USDC/T_ACFE60:30bp:0x67a110",
+        "raw_b": "dex:base:v4:T_ACFE60/cbBTC:30bp:0x36d704",
+        "chain_a": "base",
+        "chain_b": "base",
+        "asset_a": "T_ACFE60",
+        "asset_b": "T_ACFE60",
+        "tvl_min_usd": 65126.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.993,
+        "r_val_m5": 0.992,
+        "r_holdout_m6": 0.986,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 ARB/USDC (30bp)",
+        "market_b": "Arbitrum V3 ARB/USDT (30bp)",
+        "raw_a": "dex:arbitrum:v3:ARB/USDC:30bp:0xaebdca",
+        "raw_b": "dex:arbitrum:v3:ARB/USDT:30bp:0x97bca4",
+        "chain_a": "arbitrum",
+        "chain_b": "arbitrum",
+        "asset_a": "ARB",
+        "asset_b": "ARB",
+        "tvl_min_usd": 76270.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.992,
+        "r_val_m5": 0.996,
+        "r_holdout_m6": 0.996,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance PENDLE Perp",
+        "market_b": "Arbitrum V3 PENDLE/WETH (5bp)",
+        "raw_a": "cex_perp:PENDLE",
+        "raw_b": "dex:arbitrum:v3:PENDLE/WETH:5bp:0xb08a87",
+        "chain_a": "binance",
+        "chain_b": "arbitrum",
+        "asset_a": "PENDLE",
+        "asset_b": "PENDLE",
+        "tvl_min_usd": 69406.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.989,
+        "r_val_m5": 0.992,
+        "r_holdout_m6": 0.946,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance AAVE Perp",
+        "market_b": "Ethereum V3 AAVE/WETH (5bp)",
+        "raw_a": "cex_perp:AAVE",
+        "raw_b": "dex:ethereum:v3:AAVE/WETH:5bp:0x4674ab",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "AAVE",
+        "asset_b": "AAVE",
+        "tvl_min_usd": 311692.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.991,
+        "r_val_m5": 0.989,
+        "r_holdout_m6": 0.801,
+        "fdr_q_m6": 2.06e-194,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 VIRTUAL/USDC (30bp)",
+        "market_b": "Base V4 VIRTUAL/USDC (30bp)",
+        "raw_a": "dex:base:v3:VIRTUAL/USDC:30bp:0x529d28",
+        "raw_b": "dex:base:v4:VIRTUAL/USDC:30bp:0xaf2baa",
+        "chain_a": "base",
+        "chain_b": "base",
+        "asset_a": "VIRTUAL",
+        "asset_b": "VIRTUAL",
+        "tvl_min_usd": 55367.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.985,
+        "r_val_m5": 0.989,
+        "r_holdout_m6": 0.968,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 UNI/WETH (30bp)",
+        "market_b": "Ethereum V4 ETH/UNI (30bp)",
+        "raw_a": "dex:ethereum:v3:UNI/WETH:30bp:0x1d4206",
+        "raw_b": "dex:ethereum:v4:ETH/UNI:30bp:0x053f6a",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "UNI",
+        "asset_b": "UNI",
+        "tvl_min_usd": 4248147.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.984,
+        "r_val_m5": 0.995,
+        "r_holdout_m6": 0.985,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 ZRO/WETH (30bp)",
+        "market_b": "Arbitrum V4 ETH/ZRO (30bp)",
+        "raw_a": "dex:arbitrum:v3:ZRO/WETH:30bp:0x4cef55",
+        "raw_b": "dex:arbitrum:v4:ETH/ZRO:30bp:0x783ef2",
+        "chain_a": "arbitrum",
+        "chain_b": "arbitrum",
+        "asset_a": "ZRO",
+        "asset_b": "ZRO",
+        "tvl_min_usd": 54028.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.984,
+        "r_val_m5": 0.997,
+        "r_holdout_m6": 0.995,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 PENDLE/WETH (30bp)",
+        "market_b": "Arbitrum V4 ETH/PENDLE (30bp)",
+        "raw_a": "dex:arbitrum:v3:PENDLE/WETH:30bp:0xdbaeb7",
+        "raw_b": "dex:arbitrum:v4:ETH/PENDLE:30bp:0x1b2c9a",
+        "chain_a": "arbitrum",
+        "chain_b": "arbitrum",
+        "asset_a": "PENDLE",
+        "asset_b": "PENDLE",
+        "tvl_min_usd": 183848.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.983,
+        "r_val_m5": 0.989,
+        "r_holdout_m6": 0.927,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V4 ETH/ARB (30bp)",
+        "market_b": "Arbitrum V3 WETH/ARB (30bp)",
+        "raw_a": "dex:arbitrum:v4:ETH/ARB:30bp:0x973b2a",
+        "raw_b": "dex:arbitrum:v3:WETH/ARB:30bp:0x92c63d",
+        "chain_a": "arbitrum",
+        "chain_b": "arbitrum",
+        "asset_a": "ARB",
+        "asset_b": "ARB",
+        "tvl_min_usd": 110746.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.983,
+        "r_val_m5": 0.996,
+        "r_holdout_m6": 0.984,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance LDO Perp",
+        "market_b": "Ethereum V3 LDO/WETH (5bp)",
+        "raw_a": "cex_perp:LDO",
+        "raw_b": "dex:ethereum:v3:LDO/WETH:5bp:0xcfecc1",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "LDO",
+        "asset_b": "LDO",
+        "tvl_min_usd": 281742.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.982,
+        "r_val_m5": 0.985,
+        "r_holdout_m6": 0.657,
+        "fdr_q_m6": 2.94e-99,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 WETH/ONDO (30bp)",
+        "market_b": "Ethereum V4 ETH/ONDO (30bp)",
+        "raw_a": "dex:ethereum:v3:WETH/ONDO:30bp:0x7b1e5d",
+        "raw_b": "dex:ethereum:v4:ETH/ONDO:30bp:0x3dedf9",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "ONDO",
+        "asset_b": "ONDO",
+        "tvl_min_usd": 174816.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.982,
+        "r_val_m5": 0.99,
+        "r_holdout_m6": 0.961,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 UNI/WETH (30bp)",
+        "market_b": "Ethereum V3 UNI/WBTC (30bp)",
+        "raw_a": "dex:ethereum:v3:UNI/WETH:30bp:0x1d4206",
+        "raw_b": "dex:ethereum:v3:UNI/WBTC:30bp:0x8f0cb3",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "UNI",
+        "asset_b": "UNI",
+        "tvl_min_usd": 372099.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.979,
+        "r_val_m5": 0.984,
+        "r_holdout_m6": 0.701,
+        "fdr_q_m6": 4.94e-121,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 WBTC/ARB (30bp)",
+        "market_b": "Arbitrum V3 ARB/USDT (30bp)",
+        "raw_a": "dex:arbitrum:v3:WBTC/ARB:30bp:0x689c96",
+        "raw_b": "dex:arbitrum:v3:ARB/USDT:30bp:0x97bca4",
+        "chain_a": "arbitrum",
+        "chain_b": "arbitrum",
+        "asset_a": "ARB",
+        "asset_b": "ARB",
+        "tvl_min_usd": 76270.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.979,
+        "r_val_m5": 0.993,
+        "r_holdout_m6": 0.967,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 NIL/USDC (30bp)",
+        "market_b": "Ethereum V4 ETH/NIL (30bp)",
+        "raw_a": "dex:ethereum:v4:NIL/USDC:30bp:0xc63eb6",
+        "raw_b": "dex:ethereum:v4:ETH/NIL:30bp:0xee31ad",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "NIL",
+        "asset_b": "NIL",
+        "tvl_min_usd": 177220.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.979,
+        "r_val_m5": 0.988,
+        "r_holdout_m6": 0.796,
+        "fdr_q_m6": 2.56e-189,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 XAUt/USDT (5bp)",
+        "market_b": "Ethereum V3 PAXG/USDC (5bp)",
+        "raw_a": "dex:ethereum:v3:XAUt/USDT:5bp:0x654605",
+        "raw_b": "dex:ethereum:v3:PAXG/USDC:5bp:0x5ae13b",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "XAUt",
+        "asset_b": "PAXG",
+        "tvl_min_usd": 2071884.0,
+        "fee_gap_bp": 0.0,
+        "category": "Tokenized Gold Parity",
+        "r_train": 0.99,
+        "r_val_m5": 0.977,
+        "r_holdout_m6": 0.924,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 RLB/USDT (30bp)",
+        "market_b": "Ethereum V3 RLB/USDC (30bp)",
+        "raw_a": "dex:ethereum:v3:RLB/USDT:30bp:0x336763",
+        "raw_b": "dex:ethereum:v3:RLB/USDC:30bp:0x2322e5",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "RLB",
+        "asset_b": "RLB",
+        "tvl_min_usd": 1845562.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.977,
+        "r_val_m5": 0.984,
+        "r_holdout_m6": 0.95,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 CRV/WETH (30bp)",
+        "market_b": "Ethereum V3 WETH/CRV (30bp)",
+        "raw_a": "dex:arbitrum:v3:CRV/WETH:30bp:0xa95b0f",
+        "raw_b": "dex:ethereum:v3:WETH/CRV:30bp:0x919fa9",
+        "chain_a": "arbitrum",
+        "chain_b": "ethereum",
+        "asset_a": "CRV",
+        "asset_b": "CRV",
+        "tvl_min_usd": 255384.0,
+        "fee_gap_bp": 0.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.978,
+        "r_val_m5": 0.977,
+        "r_holdout_m6": 0.736,
+        "fdr_q_m6": 7.39e-142,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 UNI/USDC (30bp)",
+        "market_b": "Ethereum V3 UNI/USDC (30bp)",
+        "raw_a": "dex:ethereum:v4:UNI/USDC:30bp:0x9a5c1d",
+        "raw_b": "dex:ethereum:v3:UNI/USDC:30bp:0xd0fc8b",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "UNI",
+        "asset_b": "UNI",
+        "tvl_min_usd": 236884.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.977,
+        "r_val_m5": 0.994,
+        "r_holdout_m6": 0.992,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Arbitrum V3 WBTC/ARB (30bp)",
+        "market_b": "Arbitrum V3 ARB/USDC (30bp)",
+        "raw_a": "dex:arbitrum:v3:WBTC/ARB:30bp:0x689c96",
+        "raw_b": "dex:arbitrum:v3:ARB/USDC:30bp:0xaebdca",
+        "chain_a": "arbitrum",
+        "chain_b": "arbitrum",
+        "asset_a": "ARB",
+        "asset_b": "ARB",
+        "tvl_min_usd": 129218.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.976,
+        "r_val_m5": 0.993,
+        "r_holdout_m6": 0.971,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 WBTC/USDC (30bp)",
+        "market_b": "Ethereum V4 WBTC/USDT (30bp)",
+        "raw_a": "dex:ethereum:v4:WBTC/USDC:30bp:0xb98437",
+        "raw_b": "dex:ethereum:v4:WBTC/USDT:30bp:0x20c3a1",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "BTC",
+        "asset_b": "BTC",
+        "tvl_min_usd": 5691166.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.976,
+        "r_val_m5": 0.979,
+        "r_holdout_m6": 0.896,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 WETH/USDC (30bp)",
+        "market_b": "Base V4 ETH/USDC (30bp)",
+        "raw_a": "dex:base:v3:WETH/USDC:30bp:0x6c561b",
+        "raw_b": "dex:base:v4:ETH/USDC:30bp:0xe07079",
+        "chain_a": "base",
+        "chain_b": "base",
+        "asset_a": "ETH",
+        "asset_b": "ETH",
+        "tvl_min_usd": 3887676.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.978,
+        "r_val_m5": 0.976,
+        "r_holdout_m6": 0.971,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Binance LINK Perp",
+        "market_b": "Ethereum V3 LINK/WETH (5bp)",
+        "raw_a": "cex_perp:LINK",
+        "raw_b": "dex:ethereum:v3:LINK/WETH:5bp:0x5d4f3c",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "asset_a": "LINK",
+        "asset_b": "LINK",
+        "tvl_min_usd": 346663.0,
+        "fee_gap_bp": 5.0,
+        "category": "Cross-Chain Same Token",
+        "r_train": 0.974,
+        "r_val_m5": 0.985,
+        "r_holdout_m6": 0.953,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 cirBTC/USDC (1bp)",
+        "market_b": "Ethereum V3 cirBTC/WETH (1bp)",
+        "raw_a": "dex:ethereum:v3:cirBTC/USDC:1bp:0x09c5f9",
+        "raw_b": "dex:ethereum:v3:cirBTC/WETH:1bp:0xe12959",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "asset_a": "cirBTC",
+        "asset_b": "cirBTC",
+        "tvl_min_usd": 5565782.0,
+        "fee_gap_bp": 0.0,
+        "category": "Same-Chain Fee-Tier Twin",
+        "r_train": 0.974,
+        "r_val_m5": 0.991,
+        "r_holdout_m6": 0.984,
+        "fdr_q_m6": 0.0,
+        "retained_m6": true
+      }
+    ]
+  },
+  "opp2_breakdowns": {
+    "stress_hour_pct_m6": 16.3,
+    "n_discovered_m1_m5": 5,
+    "top50_retention_m6_pct": 80.0,
+    "top_breakdowns": [
+      {
+        "market_a": "Ethereum V3 HLX/USDC (30bp)",
+        "market_b": "Ethereum V3 HLX/cbBTC (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "same_asset": true,
+        "tvl_min_usd": 125059.0,
+        "rt_fee_bps": 64.0,
+        "calm_m6": 0.926,
+        "stress_m6": 0.526,
+        "delta_train": -0.297,
+        "delta_m6": -0.4,
+        "retained_m6": true,
+        "snapback_m6_n": 11,
+        "snapback_m6_gross_bps": 17.9,
+        "snapback_m6_net_bps": -46.1
+      },
+      {
+        "market_a": "Ethereum V3 USDC/SFI (100bp)",
+        "market_b": "Ethereum V2 SFI/WETH (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "same_asset": true,
+        "tvl_min_usd": 103879.0,
+        "rt_fee_bps": 134.0,
+        "calm_m6": 0.61,
+        "stress_m6": 0.585,
+        "delta_train": -0.277,
+        "delta_m6": -0.024,
+        "retained_m6": false,
+        "snapback_m6_n": 16,
+        "snapback_m6_gross_bps": 0.6,
+        "snapback_m6_net_bps": -133.4
+      },
+      {
+        "market_a": "Ethereum V3 HLX/USDC (30bp)",
+        "market_b": "Ethereum V4 HLX/cbBTC (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "same_asset": true,
+        "tvl_min_usd": 114565.0,
+        "rt_fee_bps": 64.0,
+        "calm_m6": 0.92,
+        "stress_m6": 0.614,
+        "delta_train": -0.311,
+        "delta_m6": -0.306,
+        "retained_m6": true,
+        "snapback_m6_n": 9,
+        "snapback_m6_gross_bps": 16.8,
+        "snapback_m6_net_bps": -47.2
+      },
+      {
+        "market_a": "Ethereum V3 HLX/WETH (30bp)",
+        "market_b": "Ethereum V4 HLX/cbBTC (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "same_asset": true,
+        "tvl_min_usd": 114565.0,
+        "rt_fee_bps": 64.0,
+        "calm_m6": 0.941,
+        "stress_m6": 0.739,
+        "delta_train": -0.307,
+        "delta_m6": -0.202,
+        "retained_m6": true,
+        "snapback_m6_n": 7,
+        "snapback_m6_gross_bps": 14.5,
+        "snapback_m6_net_bps": -49.5
+      },
+      {
+        "market_a": "Ethereum V3 HLX/WETH (30bp)",
+        "market_b": "Ethereum V3 HLX/cbBTC (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "same_asset": true,
+        "tvl_min_usd": 125059.0,
+        "rt_fee_bps": 64.0,
+        "calm_m6": 0.946,
+        "stress_m6": 0.712,
+        "delta_train": -0.298,
+        "delta_m6": -0.234,
+        "retained_m6": true,
+        "snapback_m6_n": 7,
+        "snapback_m6_gross_bps": 29.1,
+        "snapback_m6_net_bps": -34.9
+      }
+    ]
+  },
+  "opp3_leadlag": {
+    "price_to_future_price": {
+      "n_discovered_m1_m5": 7607,
+      "top50_retention_m6_pct": 94.0,
+      "top_edges": [
+        {
+          "leader": "Arbitrum V4 WBTC/USDC (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.348,
+          "r_val_m5": 0.428,
+          "r_holdout_m6": 0.177,
+          "asym_m6": 0.136,
+          "fdr_q_m6": 0.0201,
+          "retained_m6": true
+        },
+        {
+          "leader": "Arbitrum V4 WBTC/USDT (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.342,
+          "r_val_m5": 0.436,
+          "r_holdout_m6": 0.169,
+          "asym_m6": 0.109,
+          "fdr_q_m6": 0.0596,
+          "retained_m6": false
+        },
+        {
+          "leader": "Arbitrum V3 WBTC/USDT (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.345,
+          "r_val_m5": 0.432,
+          "r_holdout_m6": 0.189,
+          "asym_m6": 0.155,
+          "fdr_q_m6": 0.0038,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 USDC/cbBTC (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.345,
+          "r_val_m5": 0.436,
+          "r_holdout_m6": 0.184,
+          "asym_m6": 0.106,
+          "fdr_q_m6": 0.00689,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 WBTC/USDC (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.344,
+          "r_val_m5": 0.449,
+          "r_holdout_m6": 0.181,
+          "asym_m6": 0.104,
+          "fdr_q_m6": 0.0108,
+          "retained_m6": true
+        },
+        {
+          "leader": "Arbitrum V3 WBTC/USDC (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.348,
+          "r_val_m5": 0.425,
+          "r_holdout_m6": 0.185,
+          "asym_m6": 0.145,
+          "fdr_q_m6": 0.00669,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 WBTC/USDT (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.345,
+          "r_val_m5": 0.452,
+          "r_holdout_m6": 0.19,
+          "asym_m6": 0.077,
+          "fdr_q_m6": 0.0033,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V3 WBTC/WETH (1bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.362,
+          "r_val_m5": 0.42,
+          "r_holdout_m6": 0.283,
+          "asym_m6": 0.27,
+          "fdr_q_m6": 1.55e-10,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V3 WBTC/USDT (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.344,
+          "r_val_m5": 0.439,
+          "r_holdout_m6": 0.205,
+          "asym_m6": 0.1,
+          "fdr_q_m6": 0.000309,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 WBTC/cbBTC (0bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.364,
+          "r_val_m5": 0.428,
+          "r_holdout_m6": 0.275,
+          "asym_m6": 0.259,
+          "fdr_q_m6": 9.23e-10,
+          "retained_m6": true
+        },
+        {
+          "leader": "Arbitrum V4 WBTC/cbBTC (0bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.355,
+          "r_val_m5": 0.418,
+          "r_holdout_m6": 0.249,
+          "asym_m6": 0.244,
+          "fdr_q_m6": 1.19e-07,
+          "retained_m6": true
+        },
+        {
+          "leader": "Arbitrum V3 WBTC/WETH (5bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.36,
+          "r_val_m5": 0.426,
+          "r_holdout_m6": 0.27,
+          "asym_m6": 0.242,
+          "fdr_q_m6": 2.24e-09,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V3 WBTC/cbBTC (1bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.354,
+          "r_val_m5": 0.427,
+          "r_holdout_m6": 0.256,
+          "asym_m6": 0.25,
+          "fdr_q_m6": 2.96e-08,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V3 WBTC/USDC (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.341,
+          "r_val_m5": 0.438,
+          "r_holdout_m6": 0.213,
+          "asym_m6": 0.145,
+          "fdr_q_m6": 8.18e-05,
+          "retained_m6": true
+        },
+        {
+          "leader": "Arbitrum V4 ETH/WBTC (5bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.359,
+          "r_val_m5": 0.425,
+          "r_holdout_m6": 0.268,
+          "asym_m6": 0.242,
+          "fdr_q_m6": 2.98e-09,
+          "retained_m6": true
+        },
+        {
+          "leader": "Arbitrum V3 WBTC/cbBTC (1bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.354,
+          "r_val_m5": 0.419,
+          "r_holdout_m6": 0.262,
+          "asym_m6": 0.261,
+          "fdr_q_m6": 9.3e-09,
+          "retained_m6": true
+        },
+        {
+          "leader": "Base V3 USDC/T_9E6A46 (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "base",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.317,
+          "r_val_m5": 0.432,
+          "r_holdout_m6": 0.164,
+          "asym_m6": 0.105,
+          "fdr_q_m6": 0.119,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V3 USDC/cbBTC (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.34,
+          "r_val_m5": 0.442,
+          "r_holdout_m6": 0.195,
+          "asym_m6": 0.123,
+          "fdr_q_m6": 0.00137,
+          "retained_m6": true
+        },
+        {
+          "leader": "Base V4 USDC/cbBTC (30bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "base",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.337,
+          "r_val_m5": 0.428,
+          "r_holdout_m6": 0.181,
+          "asym_m6": 0.131,
+          "fdr_q_m6": 0.0119,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 ETH/WBTC (5bp)",
+          "follower": "Base V4 USDC/cbBTC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 772862.0,
+          "lag_hours": 1,
+          "r_train": 0.355,
+          "r_val_m5": 0.426,
+          "r_holdout_m6": 0.275,
+          "asym_m6": 0.265,
+          "fdr_q_m6": 9.23e-10,
+          "retained_m6": true
+        }
+      ]
+    },
+    "ofi_to_future_price": {
+      "n_discovered_m1_m5": 5775,
+      "top50_retention_m6_pct": 70.0,
+      "top_edges": [
+        {
+          "leader": "Ethereum V4 ETH/USDT (1bp)",
+          "follower": "Base V4 ETH/USDC (15bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 15.0,
+          "follower_tvl_usd": 62459.0,
+          "lag_hours": 1,
+          "r_train": 0.252,
+          "r_val_m5": 0.278,
+          "r_holdout_m6": 0.277,
+          "asym_m6": 0.264,
+          "fdr_q_m6": 5.4e-09,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V3 USDC/WETH (1bp)",
+          "follower": "Base V4 ETH/USDC (15bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 15.0,
+          "follower_tvl_usd": 62459.0,
+          "lag_hours": 1,
+          "r_train": 0.245,
+          "r_val_m5": 0.282,
+          "r_holdout_m6": 0.21,
+          "asym_m6": 0.204,
+          "fdr_q_m6": 0.000363,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V3 wTAO/USDC (30bp)",
+          "follower": "Ethereum V3 wTAO/USDC (100bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 834098.0,
+          "lag_hours": 1,
+          "r_train": 0.219,
+          "r_val_m5": 0.258,
+          "r_holdout_m6": 0.239,
+          "asym_m6": 0.235,
+          "fdr_q_m6": 5.44e-06,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V3 WETH/USDT (1bp)",
+          "follower": "Base V4 ETH/USDC (15bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 15.0,
+          "follower_tvl_usd": 62459.0,
+          "lag_hours": 1,
+          "r_train": 0.24,
+          "r_val_m5": 0.277,
+          "r_holdout_m6": 0.265,
+          "asym_m6": 0.245,
+          "fdr_q_m6": 5.37e-08,
+          "retained_m6": true
+        },
+        {
+          "leader": "Base V4 ETH/ETHFI (30bp)",
+          "follower": "Ethereum V4 ETH/ETHFI (100bp)",
+          "leader_chain": "base",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 244407.0,
+          "lag_hours": 1,
+          "r_train": 0.21,
+          "r_val_m5": 0.251,
+          "r_holdout_m6": 0.181,
+          "asym_m6": 0.163,
+          "fdr_q_m6": 0.0164,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 ETH/USDC (1bp)",
+          "follower": "Base V4 ETH/USDC (15bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 15.0,
+          "follower_tvl_usd": 62459.0,
+          "lag_hours": 1,
+          "r_train": 0.244,
+          "r_val_m5": 0.295,
+          "r_holdout_m6": 0.259,
+          "asym_m6": 0.236,
+          "fdr_q_m6": 1.28e-07,
+          "retained_m6": true
+        },
+        {
+          "leader": "Base V4 ETH/ETHFI (30bp)",
+          "follower": "Arbitrum V4 ETH/ETHFI (100bp)",
+          "leader_chain": "base",
+          "follower_chain": "arbitrum",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 71136.0,
+          "lag_hours": 1,
+          "r_train": 0.203,
+          "r_val_m5": 0.279,
+          "r_holdout_m6": 0.194,
+          "asym_m6": 0.173,
+          "fdr_q_m6": 0.00288,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V3 USDT/ETHFI (30bp)",
+          "follower": "Arbitrum V4 ETH/ETHFI (100bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "arbitrum",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 71136.0,
+          "lag_hours": 1,
+          "r_train": 0.208,
+          "r_val_m5": 0.294,
+          "r_holdout_m6": 0.22,
+          "asym_m6": 0.188,
+          "fdr_q_m6": 7.9e-05,
+          "retained_m6": true
+        },
+        {
+          "leader": "Arbitrum V3 WETH/USDC (1bp)",
+          "follower": "Base V4 ETH/USDC (15bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 15.0,
+          "follower_tvl_usd": 62459.0,
+          "lag_hours": 1,
+          "r_train": 0.228,
+          "r_val_m5": 0.247,
+          "r_holdout_m6": 0.263,
+          "asym_m6": 0.254,
+          "fdr_q_m6": 6.36e-08,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 XAUt/USDT (5bp)",
+          "follower": "Ethereum V3 XAUt/USDC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 172335.0,
+          "lag_hours": 1,
+          "r_train": 0.197,
+          "r_val_m5": 0.203,
+          "r_holdout_m6": 0.156,
+          "asym_m6": 0.131,
+          "fdr_q_m6": 0.372,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V4 PAXG/USDC (5bp)",
+          "follower": "Ethereum V3 PAXG/USDC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 858012.0,
+          "lag_hours": 1,
+          "r_train": 0.202,
+          "r_val_m5": 0.216,
+          "r_holdout_m6": 0.179,
+          "asym_m6": 0.156,
+          "fdr_q_m6": 0.0207,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 WETH/USDT (dyn)",
+          "follower": "Base V4 ETH/USDC (15bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 15.0,
+          "follower_tvl_usd": 62459.0,
+          "lag_hours": 1,
+          "r_train": 0.213,
+          "r_val_m5": 0.279,
+          "r_holdout_m6": 0.21,
+          "asym_m6": 0.181,
+          "fdr_q_m6": 0.000376,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 XAUt/USDT (5bp)",
+          "follower": "Ethereum V4 XAUt/USDC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 2268768.0,
+          "lag_hours": 1,
+          "r_train": 0.197,
+          "r_val_m5": 0.208,
+          "r_holdout_m6": 0.149,
+          "asym_m6": 0.131,
+          "fdr_q_m6": 0.815,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V3 USDT/ETHFI (30bp)",
+          "follower": "Ethereum V4 ETH/ETHFI (100bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 244407.0,
+          "lag_hours": 1,
+          "r_train": 0.211,
+          "r_val_m5": 0.278,
+          "r_holdout_m6": 0.22,
+          "asym_m6": 0.19,
+          "fdr_q_m6": 7.9e-05,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 XAUt/USDC (5bp)",
+          "follower": "Ethereum V3 PAXG/USDC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 858012.0,
+          "lag_hours": 1,
+          "r_train": 0.191,
+          "r_val_m5": 0.227,
+          "r_holdout_m6": 0.182,
+          "asym_m6": 0.173,
+          "fdr_q_m6": 0.0151,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 XAUt/USDT (5bp)",
+          "follower": "Ethereum V3 PAXG/USDC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 858012.0,
+          "lag_hours": 1,
+          "r_train": 0.201,
+          "r_val_m5": 0.194,
+          "r_holdout_m6": 0.166,
+          "asym_m6": 0.14,
+          "fdr_q_m6": 0.111,
+          "retained_m6": false
+        },
+        {
+          "leader": "Base V3 WETH/USDC (1bp)",
+          "follower": "Base V4 ETH/USDC (15bp)",
+          "leader_chain": "base",
+          "follower_chain": "base",
+          "follower_fee_bp": 15.0,
+          "follower_tvl_usd": 62459.0,
+          "lag_hours": 1,
+          "r_train": 0.219,
+          "r_val_m5": 0.234,
+          "r_holdout_m6": 0.205,
+          "asym_m6": 0.186,
+          "fdr_q_m6": 0.000703,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 PAXG/USDC (5bp)",
+          "follower": "Ethereum V4 XAUt/USDC (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 2268768.0,
+          "lag_hours": 1,
+          "r_train": 0.197,
+          "r_val_m5": 0.226,
+          "r_holdout_m6": 0.178,
+          "asym_m6": 0.166,
+          "fdr_q_m6": 0.0256,
+          "retained_m6": true
+        },
+        {
+          "leader": "Ethereum V4 XAUt/USDT (5bp)",
+          "follower": "Ethereum V3 XAUt/USDT (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 374649.0,
+          "lag_hours": 1,
+          "r_train": 0.194,
+          "r_val_m5": 0.209,
+          "r_holdout_m6": 0.131,
+          "asym_m6": 0.108,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V3 WETH/ETHFI (30bp)",
+          "follower": "Ethereum V4 ETH/ETHFI (100bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 244407.0,
+          "lag_hours": 1,
+          "r_train": 0.205,
+          "r_val_m5": 0.256,
+          "r_holdout_m6": 0.197,
+          "asym_m6": 0.164,
+          "fdr_q_m6": 0.00206,
+          "retained_m6": true
+        }
+      ]
+    },
+    "volume_to_future_vol_surprise": {
+      "n_discovered_m1_m5": 433,
+      "top50_retention_m6_pct": 0.0,
+      "top_edges": [
+        {
+          "leader": "Base V4 USDC/cbHYPE (100bp)",
+          "follower": "Arbitrum V3 LAVA/WETH (30bp)",
+          "leader_chain": "base",
+          "follower_chain": "arbitrum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 67423.0,
+          "lag_hours": 4,
+          "r_train": 0.116,
+          "r_val_m5": 0.108,
+          "r_holdout_m6": -0.014,
+          "asym_m6": 0.013,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Arbitrum V4 Dory/USDC (100bp)",
+          "follower": "Base V2 8LNDS/USDC (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 849696.0,
+          "lag_hours": 4,
+          "r_train": 0.114,
+          "r_val_m5": 0.158,
+          "r_holdout_m6": 0.044,
+          "asym_m6": -0.003,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Base V3 WETH/PENGUINS (100bp)",
+          "follower": "Base V2 8LNDS/USDC (30bp)",
+          "leader_chain": "base",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 849696.0,
+          "lag_hours": 4,
+          "r_train": 0.111,
+          "r_val_m5": 0.119,
+          "r_holdout_m6": 0.112,
+          "asym_m6": 0.112,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Base V2 8LNDS/USDC (30bp)",
+          "follower": "Base V3 WETH/PEPE (100bp)",
+          "leader_chain": "base",
+          "follower_chain": "base",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 240230.0,
+          "lag_hours": 4,
+          "r_train": 0.096,
+          "r_val_m5": 0.109,
+          "r_holdout_m6": -0.035,
+          "asym_m6": 0.0,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V3 SERV/WETH (100bp)",
+          "follower": "Base V3 WETH/PENGUINS (100bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 128128.0,
+          "lag_hours": 4,
+          "r_train": -0.107,
+          "r_val_m5": -0.102,
+          "r_holdout_m6": -0.12,
+          "asym_m6": 0.1,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Base V4 USDC/DGLD (dyn)",
+          "follower": "Ethereum V4 USDT/KNC (25bp)",
+          "leader_chain": "base",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 25.0,
+          "follower_tvl_usd": 829357.0,
+          "lag_hours": 1,
+          "r_train": 0.167,
+          "r_val_m5": 0.092,
+          "r_holdout_m6": -0.063,
+          "asym_m6": 0.058,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Base V2 OPAL/WETH (30bp)",
+          "follower": "Ethereum V4 ETH/KLIK (0bp)",
+          "leader_chain": "base",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 0.0,
+          "follower_tvl_usd": 107889.0,
+          "lag_hours": 2,
+          "r_train": 0.197,
+          "r_val_m5": 0.125,
+          "r_holdout_m6": -0.013,
+          "asym_m6": -0.002,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Arbitrum V3 rAAPL/USDC (5bp)",
+          "follower": "Ethereum V4 ETH/TEL (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 98690.0,
+          "lag_hours": 4,
+          "r_train": 0.126,
+          "r_val_m5": 0.101,
+          "r_holdout_m6": 0.155,
+          "asym_m6": 0.047,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Arbitrum V4 Dory/USDC (100bp)",
+          "follower": "Base V2 Baseforever Toke/USDC (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 265209.0,
+          "lag_hours": 4,
+          "r_train": 0.106,
+          "r_val_m5": 0.141,
+          "r_holdout_m6": 0.137,
+          "asym_m6": -0.016,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Arbitrum V4 FORA/USDC (30bp)",
+          "follower": "Ethereum V3 WGNK/USDT (30bp)",
+          "leader_chain": "arbitrum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 748055.0,
+          "lag_hours": 4,
+          "r_train": 0.105,
+          "r_val_m5": 0.099,
+          "r_holdout_m6": -0.032,
+          "asym_m6": -0.047,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Binance TRX Perp",
+          "follower": "Base V3 TIG/USDC (100bp)",
+          "leader_chain": "binance",
+          "follower_chain": "base",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 349654.0,
+          "lag_hours": 4,
+          "r_train": 0.121,
+          "r_val_m5": 0.133,
+          "r_holdout_m6": 0.041,
+          "asym_m6": 0.032,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Binance BTC Perp",
+          "follower": "Ethereum V3 TEL/WETH (30bp)",
+          "leader_chain": "binance",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 104483.0,
+          "lag_hours": 4,
+          "r_train": 0.119,
+          "r_val_m5": 0.091,
+          "r_holdout_m6": 0.084,
+          "asym_m6": 0.039,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Base V4 USDC/cbHYPE (100bp)",
+          "follower": "Base V3 USDC/KGEN (30bp)",
+          "leader_chain": "base",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 78850.0,
+          "lag_hours": 2,
+          "r_train": 0.272,
+          "r_val_m5": 0.126,
+          "r_holdout_m6": -0.073,
+          "asym_m6": 0.005,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V4 USDT/ONDO (100bp)",
+          "follower": "Base V3 TIG/WETH (100bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 86212.0,
+          "lag_hours": 4,
+          "r_train": 0.091,
+          "r_val_m5": 0.105,
+          "r_holdout_m6": -0.007,
+          "asym_m6": -0.008,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Base V3 USSI/USDC (5bp)",
+          "follower": "Base V4 ClawBank/WETH (dyn)",
+          "leader_chain": "base",
+          "follower_chain": "base",
+          "follower_fee_bp": -1.0,
+          "follower_tvl_usd": 300382.0,
+          "lag_hours": 4,
+          "r_train": 0.171,
+          "r_val_m5": 0.094,
+          "r_holdout_m6": -0.002,
+          "asym_m6": -0.018,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        }
+      ]
+    },
+    "lp_withdrawal_to_future_vol_surprise": {
+      "n_discovered_m1_m5": 324,
+      "top50_retention_m6_pct": 0.0,
+      "top_edges": [
+        {
+          "leader": "Ethereum V3 WETH/XUSD (5bp)",
+          "follower": "Binance TIA Perp",
+          "leader_chain": "ethereum",
+          "follower_chain": "binance",
+          "follower_fee_bp": 0.0,
+          "follower_tvl_usd": 12366212.0,
+          "lag_hours": 2,
+          "r_train": 0.311,
+          "r_val_m5": 0.226,
+          "r_holdout_m6": -0.034,
+          "asym_m6": -0.013,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V3 MTX/USDC (30bp)",
+          "follower": "Ethereum V2 CLUB/WETH (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 65409.0,
+          "lag_hours": 1,
+          "r_train": 0.202,
+          "r_val_m5": 0.16,
+          "r_holdout_m6": 0.006,
+          "asym_m6": -0.011,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Base V3 MENTE/USDC (30bp)",
+          "follower": "Arbitrum V3 LAVA/WETH (30bp)",
+          "leader_chain": "base",
+          "follower_chain": "arbitrum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 67423.0,
+          "lag_hours": 2,
+          "r_train": 0.518,
+          "r_val_m5": 0.158,
+          "r_holdout_m6": 0.0,
+          "asym_m6": 0.0,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Binance BNB Perp",
+          "follower": "Ethereum V4 ETH/rETH (1bp)",
+          "leader_chain": "binance",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 1.0,
+          "follower_tvl_usd": 519388.0,
+          "lag_hours": 1,
+          "r_train": 0.163,
+          "r_val_m5": 0.272,
+          "r_holdout_m6": 0.145,
+          "asym_m6": 0.108,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Binance TRX Perp",
+          "follower": "Ethereum V3 WETH/XUSD (5bp)",
+          "leader_chain": "binance",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 5.0,
+          "follower_tvl_usd": 206202.0,
+          "lag_hours": 2,
+          "r_train": 0.174,
+          "r_val_m5": 0.2,
+          "r_holdout_m6": -0.042,
+          "asym_m6": -0.002,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V4 ETH/VIRTUAL (100bp)",
+          "follower": "Base V2 WETH/T_B8D59C (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 115035.0,
+          "lag_hours": 2,
+          "r_train": 0.172,
+          "r_val_m5": 0.14,
+          "r_holdout_m6": 0.002,
+          "asym_m6": -0.02,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Binance SOL Perp",
+          "follower": "Ethereum V4 ETH/USUAL (90bp)",
+          "leader_chain": "binance",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 90.0,
+          "follower_tvl_usd": 460404.0,
+          "lag_hours": 1,
+          "r_train": 0.135,
+          "r_val_m5": 0.21,
+          "r_holdout_m6": 0.142,
+          "asym_m6": 0.106,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Base V4 ETH/USDC (25bp)",
+          "follower": "Base V3 USDC/KGEN (30bp)",
+          "leader_chain": "base",
+          "follower_chain": "base",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 78850.0,
+          "lag_hours": 2,
+          "r_train": 0.165,
+          "r_val_m5": 0.264,
+          "r_holdout_m6": 0.015,
+          "asym_m6": -0.033,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Base V4 USDC/cbBTC (100bp)",
+          "follower": "Base V3 WETH/T_7D9288 (100bp)",
+          "leader_chain": "base",
+          "follower_chain": "base",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 173158.0,
+          "lag_hours": 2,
+          "r_train": 0.165,
+          "r_val_m5": 0.198,
+          "r_holdout_m6": 0.043,
+          "asym_m6": -0.087,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V4 ETH/PEPU (30bp)",
+          "follower": "Base V4 USDC/NVDAc (99bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "base",
+          "follower_fee_bp": 99.0,
+          "follower_tvl_usd": 101476.0,
+          "lag_hours": 1,
+          "r_train": 0.141,
+          "r_val_m5": 0.133,
+          "r_holdout_m6": -0.009,
+          "asym_m6": 0.0,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V3 WETH/XUSD (5bp)",
+          "follower": "Arbitrum V4 WBTC/cbBTC (0bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "arbitrum",
+          "follower_fee_bp": 0.38,
+          "follower_tvl_usd": 229799.0,
+          "lag_hours": 1,
+          "r_train": 0.172,
+          "r_val_m5": 0.243,
+          "r_holdout_m6": -0.033,
+          "asym_m6": 0.019,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V3 UNI/USDC (30bp)",
+          "follower": "Ethereum V4 WBTC/BBTC (1bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 1.0,
+          "follower_tvl_usd": 106404.0,
+          "lag_hours": 1,
+          "r_train": 0.129,
+          "r_val_m5": 0.16,
+          "r_holdout_m6": 0.156,
+          "asym_m6": 0.073,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V3 QANX/WETH (30bp)",
+          "follower": "Ethereum V3 WGNK/USDT (30bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 30.0,
+          "follower_tvl_usd": 748055.0,
+          "lag_hours": 2,
+          "r_train": 0.12,
+          "r_val_m5": 0.156,
+          "r_holdout_m6": -0.025,
+          "asym_m6": -0.003,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V3 WETH/XUSD (5bp)",
+          "follower": "Ethereum V4 ETH/PEPE (100bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 68634.0,
+          "lag_hours": 2,
+          "r_train": 0.188,
+          "r_val_m5": 0.132,
+          "r_holdout_m6": -0.04,
+          "asym_m6": -0.051,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        },
+        {
+          "leader": "Ethereum V3 QANX/WETH (30bp)",
+          "follower": "Ethereum V4 WBTC/XAN (100bp)",
+          "leader_chain": "ethereum",
+          "follower_chain": "ethereum",
+          "follower_fee_bp": 100.0,
+          "follower_tvl_usd": 83908.0,
+          "lag_hours": 1,
+          "r_train": 0.13,
+          "r_val_m5": 0.187,
+          "r_holdout_m6": -0.023,
+          "asym_m6": 0.014,
+          "fdr_q_m6": 1.0,
+          "retained_m6": false
+        }
+      ]
+    },
+    "defi_liquidation_to_next_hour_vol": [
+      {
+        "market": "Arbitrum V3 ARB/USDC (30bp)",
+        "chain": "arbitrum",
+        "tvl_usd": 129218.0,
+        "rv_corr_1h_train": 0.143,
+        "rv_corr_1h_m5": 0.216,
+        "rv_corr_1h_m6": 0.174,
+        "ret_corr_1h_m6": 0.045
+      },
+      {
+        "market": "Ethereum V4 ETH/XAUt (30bp)",
+        "chain": "ethereum",
+        "tvl_usd": 375100.0,
+        "rv_corr_1h_train": 0.24,
+        "rv_corr_1h_m5": 0.215,
+        "rv_corr_1h_m6": 0.221,
+        "ret_corr_1h_m6": 0.031
+      },
+      {
+        "market": "Arbitrum V3 ARB/USDC.e (5bp)",
+        "chain": "arbitrum",
+        "tvl_usd": 152420.0,
+        "rv_corr_1h_train": 0.142,
+        "rv_corr_1h_m5": 0.211,
+        "rv_corr_1h_m6": 0.175,
+        "ret_corr_1h_m6": 0.048
+      },
+      {
+        "market": "Arbitrum V3 ARB/USDT (30bp)",
+        "chain": "arbitrum",
+        "tvl_usd": 76270.0,
+        "rv_corr_1h_train": 0.141,
+        "rv_corr_1h_m5": 0.211,
+        "rv_corr_1h_m6": 0.174,
+        "ret_corr_1h_m6": 0.044
+      },
+      {
+        "market": "Ethereum V2 PAXG/WETH (30bp)",
+        "chain": "ethereum",
+        "tvl_usd": 14295421.0,
+        "rv_corr_1h_train": 0.163,
+        "rv_corr_1h_m5": 0.206,
+        "rv_corr_1h_m6": 0.261,
+        "ret_corr_1h_m6": -0.0
+      },
+      {
+        "market": "Arbitrum V2 PENDLE/WETH (30bp)",
+        "chain": "arbitrum",
+        "tvl_usd": 248455.0,
+        "rv_corr_1h_train": 0.147,
+        "rv_corr_1h_m5": 0.206,
+        "rv_corr_1h_m6": 0.275,
+        "ret_corr_1h_m6": 0.081
+      },
+      {
+        "market": "Binance ARB Perp",
+        "chain": "binance",
+        "tvl_usd": 23409816.0,
+        "rv_corr_1h_train": 0.139,
+        "rv_corr_1h_m5": 0.205,
+        "rv_corr_1h_m6": 0.172,
+        "ret_corr_1h_m6": 0.048
+      },
+      {
+        "market": "Ethereum V3 USDC/AEVO (30bp)",
+        "chain": "ethereum",
+        "tvl_usd": 479642.0,
+        "rv_corr_1h_train": 0.119,
+        "rv_corr_1h_m5": 0.204,
+        "rv_corr_1h_m6": 0.09,
+        "ret_corr_1h_m6": 0.067
+      },
+      {
+        "market": "Ethereum V3 WETH/SOL (30bp)",
+        "chain": "ethereum",
+        "tvl_usd": 803755.0,
+        "rv_corr_1h_train": 0.163,
+        "rv_corr_1h_m5": 0.201,
+        "rv_corr_1h_m6": 0.24,
+        "ret_corr_1h_m6": 0.036
+      },
+      {
+        "market": "Base V3 WETH/T_A0A848 (5bp)",
+        "chain": "base",
+        "tvl_usd": 647982.0,
+        "rv_corr_1h_train": 0.259,
+        "rv_corr_1h_m5": 0.199,
+        "rv_corr_1h_m6": 0.304,
+        "ret_corr_1h_m6": 0.017
+      },
+      {
+        "market": "Ethereum V3 XAUt/WETH (30bp)",
+        "chain": "ethereum",
+        "tvl_usd": 997353.0,
+        "rv_corr_1h_train": 0.225,
+        "rv_corr_1h_m5": 0.199,
+        "rv_corr_1h_m6": 0.22,
+        "ret_corr_1h_m6": 0.018
+      },
+      {
+        "market": "Base V3 LSTEAK/WETH (30bp)",
+        "chain": "base",
+        "tvl_usd": 69436.0,
+        "rv_corr_1h_train": 0.104,
+        "rv_corr_1h_m5": 0.199,
+        "rv_corr_1h_m6": 0.202,
+        "ret_corr_1h_m6": 0.004
+      },
+      {
+        "market": "Ethereum V4 ETH/PAXG (30bp)",
+        "chain": "ethereum",
+        "tvl_usd": 378566.0,
+        "rv_corr_1h_train": 0.226,
+        "rv_corr_1h_m5": 0.198,
+        "rv_corr_1h_m6": 0.207,
+        "ret_corr_1h_m6": 0.026
+      },
+      {
+        "market": "Ethereum V3 NEAR/USDC (30bp)",
+        "chain": "ethereum",
+        "tvl_usd": 509505.0,
+        "rv_corr_1h_train": 0.177,
+        "rv_corr_1h_m5": 0.197,
+        "rv_corr_1h_m6": 0.255,
+        "ret_corr_1h_m6": 0.037
+      },
+      {
+        "market": "Base V3 WETH/MENTE (30bp)",
+        "chain": "base",
+        "tvl_usd": 86765.0,
+        "rv_corr_1h_train": 0.184,
+        "rv_corr_1h_m5": 0.197,
+        "rv_corr_1h_m6": 0.271,
+        "ret_corr_1h_m6": 0.06
+      },
+      {
+        "market": "Ethereum V3 USDC/WETH (30bp)",
+        "chain": "ethereum",
+        "tvl_usd": 28042075.0,
+        "rv_corr_1h_train": 0.232,
+        "rv_corr_1h_m5": 0.196,
+        "rv_corr_1h_m6": 0.298,
+        "ret_corr_1h_m6": -0.024
+      },
+      {
+        "market": "Arbitrum V3 WETH/USDC (1bp)",
+        "chain": "arbitrum",
+        "tvl_usd": 152124.0,
+        "rv_corr_1h_train": 0.258,
+        "rv_corr_1h_m5": 0.196,
+        "rv_corr_1h_m6": 0.309,
+        "ret_corr_1h_m6": 0.001
+      },
+      {
+        "market": "Ethereum V4 ETH/SOL (30bp)",
+        "chain": "ethereum",
+        "tvl_usd": 362288.0,
+        "rv_corr_1h_train": 0.171,
+        "rv_corr_1h_m5": 0.196,
+        "rv_corr_1h_m6": 0.239,
+        "ret_corr_1h_m6": 0.011
+      },
+      {
+        "market": "Base V3 WETH/ADS (30bp)",
+        "chain": "base",
+        "tvl_usd": 318017.0,
+        "rv_corr_1h_train": 0.188,
+        "rv_corr_1h_m5": 0.196,
+        "rv_corr_1h_m6": 0.241,
+        "ret_corr_1h_m6": 0.031
+      },
+      {
+        "market": "Base V4 ETH/USDC (1bp)",
+        "chain": "base",
+        "tvl_usd": 302651.0,
+        "rv_corr_1h_train": 0.242,
+        "rv_corr_1h_m5": 0.194,
+        "rv_corr_1h_m6": 0.316,
+        "ret_corr_1h_m6": -0.01
+      }
+    ]
+  },
+  "opp4_crash_only": {
+    "crash_hour_pct_m6": 14.1,
+    "n_discovered_m1_m5": 231,
+    "top50_retention_m6_pct": 26.0,
+    "top_crash_dominoes": [
+      {
+        "market_a": "Ethereum V4 REZ/USDC (100bp)",
+        "market_b": "Ethereum V4 1INCH/USDC (100bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 71972.0,
+        "normal_m6": 0.163,
+        "crash_m6": 0.301,
+        "jump_train": 0.47,
+        "jump_m6": 0.138,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Arbitrum V3 SOL/USDC (100bp)",
+        "market_b": "Ethereum V4 ETH/API3 (100bp)",
+        "chain_a": "arbitrum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 52170.0,
+        "normal_m6": 0.266,
+        "crash_m6": 0.519,
+        "jump_train": 0.366,
+        "jump_m6": 0.254,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 DOLO/USD1 (30bp)",
+        "market_b": "Arbitrum V3 WETH/USDC (100bp)",
+        "chain_a": "ethereum",
+        "chain_b": "arbitrum",
+        "tvl_min_usd": 93130.0,
+        "normal_m6": 0.395,
+        "crash_m6": 0.57,
+        "jump_train": 0.405,
+        "jump_m6": 0.175,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V2 WETH/FLOKI (30bp)",
+        "market_b": "Ethereum V4 DOLO/USD1 (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 674518.0,
+        "normal_m6": 0.378,
+        "crash_m6": 0.463,
+        "jump_train": 0.417,
+        "jump_m6": 0.085,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V3 USDC/EIGEN (100bp)",
+        "market_b": "Ethereum V3 WAXP/USDT (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 93491.0,
+        "normal_m6": 0.225,
+        "crash_m6": 0.466,
+        "jump_train": 0.362,
+        "jump_m6": 0.24,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Base V3 WETH/USDC (100bp)",
+        "market_b": "Ethereum V4 DOLO/USD1 (30bp)",
+        "chain_a": "base",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 674518.0,
+        "normal_m6": 0.396,
+        "crash_m6": 0.556,
+        "jump_train": 0.379,
+        "jump_m6": 0.161,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V3 DOLO/USDC (30bp)",
+        "market_b": "Arbitrum V3 WETH/USDC (100bp)",
+        "chain_a": "ethereum",
+        "chain_b": "arbitrum",
+        "tvl_min_usd": 93130.0,
+        "normal_m6": 0.351,
+        "crash_m6": 0.479,
+        "jump_train": 0.388,
+        "jump_m6": 0.127,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V4 TREE/USDC (100bp)",
+        "market_b": "Base V4 ETH/USDC (200bp)",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "tvl_min_usd": 202935.0,
+        "normal_m6": 0.031,
+        "crash_m6": 0.214,
+        "jump_train": 0.427,
+        "jump_m6": 0.183,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V4 DOLO/USD1 (30bp)",
+        "market_b": "Ethereum V3 USDC/WETH (100bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 538642.0,
+        "normal_m6": 0.398,
+        "crash_m6": 0.624,
+        "jump_train": 0.397,
+        "jump_m6": 0.226,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V4 DOLO/USD1 (30bp)",
+        "market_b": "Ethereum V4 REZ/USDC (100bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 71972.0,
+        "normal_m6": 0.223,
+        "crash_m6": 0.588,
+        "jump_train": 0.494,
+        "jump_m6": 0.365,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 DOLO/USD1 (30bp)",
+        "market_b": "Ethereum V4 1INCH/USDC (100bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 308511.0,
+        "normal_m6": 0.463,
+        "crash_m6": 0.301,
+        "jump_train": 0.46,
+        "jump_m6": -0.162,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V4 REZ/USDC (100bp)",
+        "market_b": "Ethereum V3 DOLO/USDC (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 71972.0,
+        "normal_m6": 0.242,
+        "crash_m6": 0.517,
+        "jump_train": 0.485,
+        "jump_m6": 0.274,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 REZ/USDC (100bp)",
+        "market_b": "Ethereum V3 WAXP/USDT (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 71972.0,
+        "normal_m6": 0.064,
+        "crash_m6": 0.435,
+        "jump_train": 0.489,
+        "jump_m6": 0.371,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V3 WETH/EIGEN (30bp)",
+        "market_b": "Ethereum V3 WAXP/USDT (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 93491.0,
+        "normal_m6": 0.229,
+        "crash_m6": 0.363,
+        "jump_train": 0.402,
+        "jump_m6": 0.134,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V4 USDC/NEWT (30bp)",
+        "market_b": "Base V4 ETH/USDC (200bp)",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "tvl_min_usd": 431004.0,
+        "normal_m6": 0.224,
+        "crash_m6": 0.583,
+        "jump_train": 0.392,
+        "jump_m6": 0.359,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Base V3 USDC/MEME.ssi (30bp)",
+        "market_b": "Ethereum V3 WLFI/USDT (100bp)",
+        "chain_a": "base",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 156648.0,
+        "normal_m6": 0.149,
+        "crash_m6": -0.099,
+        "jump_train": 0.433,
+        "jump_m6": -0.248,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V2 WETH/FLOKI (30bp)",
+        "market_b": "Ethereum V3 DOLO/USDC (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 158245.0,
+        "normal_m6": 0.389,
+        "crash_m6": 0.41,
+        "jump_train": 0.392,
+        "jump_m6": 0.02,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V4 DOLO/USD1 (30bp)",
+        "market_b": "Arbitrum V3 USDC/GMX (100bp)",
+        "chain_a": "ethereum",
+        "chain_b": "arbitrum",
+        "tvl_min_usd": 73192.0,
+        "normal_m6": 0.335,
+        "crash_m6": 0.63,
+        "jump_train": 0.441,
+        "jump_m6": 0.294,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V4 1INCH/USDC (100bp)",
+        "market_b": "Ethereum V3 WAXP/USDT (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 93491.0,
+        "normal_m6": 0.205,
+        "crash_m6": 0.206,
+        "jump_train": 0.384,
+        "jump_m6": 0.002,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V4 TREE/USDC (100bp)",
+        "market_b": "Ethereum V3 DOLO/USDC (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 158245.0,
+        "normal_m6": 0.216,
+        "crash_m6": 0.266,
+        "jump_train": 0.473,
+        "jump_m6": 0.05,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Binance EIGEN Perp",
+        "market_b": "Ethereum V3 WAXP/USDT (30bp)",
+        "chain_a": "binance",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 93491.0,
+        "normal_m6": 0.215,
+        "crash_m6": 0.402,
+        "jump_train": 0.375,
+        "jump_m6": 0.187,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V3 DOLO/USDC (30bp)",
+        "market_b": "Ethereum V3 WAXP/USDT (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 93491.0,
+        "normal_m6": 0.278,
+        "crash_m6": 0.277,
+        "jump_train": 0.417,
+        "jump_m6": -0.001,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V4 REZ/USDC (100bp)",
+        "market_b": "Arbitrum V3 WETH/USDC (100bp)",
+        "chain_a": "ethereum",
+        "chain_b": "arbitrum",
+        "tvl_min_usd": 71972.0,
+        "normal_m6": 0.15,
+        "crash_m6": 0.626,
+        "jump_train": 0.421,
+        "jump_m6": 0.476,
+        "retained_m6": true
+      },
+      {
+        "market_a": "Ethereum V3 WETH/COW (30bp)",
+        "market_b": "Ethereum V4 TREE/USDC (100bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 202935.0,
+        "normal_m6": 0.003,
+        "crash_m6": 0.015,
+        "jump_train": 0.428,
+        "jump_m6": 0.012,
+        "retained_m6": false
+      },
+      {
+        "market_a": "Ethereum V3 wTAO/USDC (100bp)",
+        "market_b": "Ethereum V2 API3/WETH (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 105433.0,
+        "normal_m6": 0.402,
+        "crash_m6": 0.428,
+        "jump_train": 0.338,
+        "jump_m6": 0.026,
+        "retained_m6": false
+      }
+    ],
+    "scatter_sample": [
+      {
+        "n": 0.911,
+        "c": 0.964,
+        "domino": false
+      },
+      {
+        "n": 0.212,
+        "c": 0.392,
+        "domino": false
+      },
+      {
+        "n": 0.038,
+        "c": 0.056,
+        "domino": false
+      },
+      {
+        "n": 0.154,
+        "c": 0.216,
+        "domino": false
+      },
+      {
+        "n": 0.284,
+        "c": 0.191,
+        "domino": false
+      },
+      {
+        "n": -0.032,
+        "c": -0.382,
+        "domino": false
+      },
+      {
+        "n": 0.113,
+        "c": -0.033,
+        "domino": false
+      },
+      {
+        "n": 0.023,
+        "c": 0.139,
+        "domino": false
+      },
+      {
+        "n": -0.063,
+        "c": -0.267,
+        "domino": false
+      },
+      {
+        "n": 0.058,
+        "c": 0.069,
+        "domino": false
+      },
+      {
+        "n": 0.796,
+        "c": 0.781,
+        "domino": false
+      },
+      {
+        "n": -0.058,
+        "c": -0.036,
+        "domino": false
+      },
+      {
+        "n": 0.028,
+        "c": 0.019,
+        "domino": false
+      },
+      {
+        "n": 0.161,
+        "c": 0.455,
+        "domino": false
+      },
+      {
+        "n": 0.209,
+        "c": 0.305,
+        "domino": false
+      },
+      {
+        "n": 0.204,
+        "c": 0.266,
+        "domino": false
+      },
+      {
+        "n": -0.018,
+        "c": -0.064,
+        "domino": false
+      },
+      {
+        "n": 0.38,
+        "c": 0.437,
+        "domino": false
+      },
+      {
+        "n": 0.067,
+        "c": 0.065,
+        "domino": false
+      },
+      {
+        "n": 0.091,
+        "c": 0.288,
+        "domino": false
+      },
+      {
+        "n": 0.757,
+        "c": 0.863,
+        "domino": false
+      },
+      {
+        "n": -0.073,
+        "c": 0.05,
+        "domino": false
+      },
+      {
+        "n": 0.125,
+        "c": -0.114,
+        "domino": false
+      },
+      {
+        "n": -0.012,
+        "c": -0.017,
+        "domino": false
+      },
+      {
+        "n": 0.379,
+        "c": 0.693,
+        "domino": false
+      },
+      {
+        "n": 0.244,
+        "c": 0.54,
+        "domino": false
+      },
+      {
+        "n": -0.024,
+        "c": 0.15,
+        "domino": false
+      },
+      {
+        "n": 0.118,
+        "c": 0.353,
+        "domino": false
+      },
+      {
+        "n": 0.015,
+        "c": 0.05,
+        "domino": false
+      },
+      {
+        "n": 0.003,
+        "c": -0.079,
+        "domino": false
+      },
+      {
+        "n": 0.599,
+        "c": 0.66,
+        "domino": false
+      },
+      {
+        "n": 0.042,
+        "c": 0.168,
+        "domino": false
+      },
+      {
+        "n": 0.511,
+        "c": 0.192,
+        "domino": false
+      },
+      {
+        "n": 0.022,
+        "c": 0.13,
+        "domino": false
+      },
+      {
+        "n": 0.448,
+        "c": 0.663,
+        "domino": false
+      },
+      {
+        "n": -0.044,
+        "c": 0.446,
+        "domino": false
+      },
+      {
+        "n": 0.037,
+        "c": -0.027,
+        "domino": false
+      },
+      {
+        "n": 0.515,
+        "c": 0.772,
+        "domino": false
+      },
+      {
+        "n": 0.186,
+        "c": 0.071,
+        "domino": false
+      },
+      {
+        "n": 0.281,
+        "c": 0.18,
+        "domino": false
+      },
+      {
+        "n": 0.047,
+        "c": 0.064,
+        "domino": false
+      },
+      {
+        "n": 0.002,
+        "c": -0.009,
+        "domino": false
+      },
+      {
+        "n": 0.113,
+        "c": 0.494,
+        "domino": false
+      },
+      {
+        "n": 0.023,
+        "c": 0.247,
+        "domino": false
+      },
+      {
+        "n": -0.106,
+        "c": -0.058,
+        "domino": false
+      },
+      {
+        "n": 0.333,
+        "c": 0.606,
+        "domino": false
+      },
+      {
+        "n": -0.171,
+        "c": 0.003,
+        "domino": false
+      },
+      {
+        "n": -0.029,
+        "c": 0.12,
+        "domino": false
+      },
+      {
+        "n": 0.201,
+        "c": 0.445,
+        "domino": false
+      },
+      {
+        "n": 0.036,
+        "c": 0.201,
+        "domino": false
+      },
+      {
+        "n": -0.098,
+        "c": -0.36,
+        "domino": false
+      },
+      {
+        "n": -0.005,
+        "c": -0.019,
+        "domino": false
+      },
+      {
+        "n": 0.105,
+        "c": -0.023,
+        "domino": false
+      },
+      {
+        "n": 0.112,
+        "c": 0.376,
+        "domino": false
+      },
+      {
+        "n": 0.247,
+        "c": 0.297,
+        "domino": false
+      },
+      {
+        "n": 0.416,
+        "c": 0.354,
+        "domino": false
+      },
+      {
+        "n": 0.004,
+        "c": 0.081,
+        "domino": false
+      },
+      {
+        "n": 0.334,
+        "c": 0.477,
+        "domino": false
+      },
+      {
+        "n": -0.033,
+        "c": 0.263,
+        "domino": false
+      },
+      {
+        "n": 0.225,
+        "c": 0.374,
+        "domino": false
+      },
+      {
+        "n": 0.052,
+        "c": 0.33,
+        "domino": false
+      },
+      {
+        "n": 0.02,
+        "c": -0.025,
+        "domino": false
+      },
+      {
+        "n": 0.252,
+        "c": 0.419,
+        "domino": false
+      },
+      {
+        "n": 0.038,
+        "c": -0.05,
+        "domino": false
+      },
+      {
+        "n": 0.27,
+        "c": 0.247,
+        "domino": false
+      },
+      {
+        "n": -0.063,
+        "c": -0.138,
+        "domino": false
+      },
+      {
+        "n": -0.013,
+        "c": 0.102,
+        "domino": false
+      },
+      {
+        "n": 0.323,
+        "c": 0.458,
+        "domino": false
+      },
+      {
+        "n": 0.034,
+        "c": -0.051,
+        "domino": false
+      },
+      {
+        "n": 0.041,
+        "c": 0.202,
+        "domino": false
+      },
+      {
+        "n": 0.317,
+        "c": 0.549,
+        "domino": false
+      },
+      {
+        "n": -0.021,
+        "c": 0.068,
+        "domino": false
+      },
+      {
+        "n": 0.034,
+        "c": -0.042,
+        "domino": false
+      },
+      {
+        "n": 0.281,
+        "c": 0.654,
+        "domino": false
+      },
+      {
+        "n": 0.163,
+        "c": 0.208,
+        "domino": false
+      },
+      {
+        "n": 0.426,
+        "c": 0.523,
+        "domino": false
+      },
+      {
+        "n": 0.017,
+        "c": -0.017,
+        "domino": false
+      },
+      {
+        "n": 0.111,
+        "c": -0.133,
+        "domino": false
+      },
+      {
+        "n": 0.533,
+        "c": 0.631,
+        "domino": false
+      },
+      {
+        "n": 0.458,
+        "c": 0.512,
+        "domino": false
+      },
+      {
+        "n": 0.224,
+        "c": 0.675,
+        "domino": false
+      },
+      {
+        "n": 0.031,
+        "c": -0.199,
+        "domino": false
+      },
+      {
+        "n": 0.075,
+        "c": 0.014,
+        "domino": false
+      },
+      {
+        "n": 0.016,
+        "c": -0.124,
+        "domino": false
+      },
+      {
+        "n": 0.019,
+        "c": -0.043,
+        "domino": false
+      },
+      {
+        "n": -0.021,
+        "c": 0.271,
+        "domino": false
+      },
+      {
+        "n": 0.017,
+        "c": 0.055,
+        "domino": false
+      },
+      {
+        "n": 0.034,
+        "c": 0.3,
+        "domino": false
+      },
+      {
+        "n": 0.131,
+        "c": 0.195,
+        "domino": false
+      },
+      {
+        "n": 0.291,
+        "c": 0.465,
+        "domino": false
+      },
+      {
+        "n": 0.143,
+        "c": 0.436,
+        "domino": false
+      },
+      {
+        "n": -0.023,
+        "c": 0.053,
+        "domino": false
+      },
+      {
+        "n": 0.156,
+        "c": -0.02,
+        "domino": false
+      },
+      {
+        "n": 0.417,
+        "c": -0.045,
+        "domino": false
+      },
+      {
+        "n": 0.037,
+        "c": 0.223,
+        "domino": false
+      },
+      {
+        "n": 0.188,
+        "c": 0.482,
+        "domino": false
+      },
+      {
+        "n": 0.462,
+        "c": 0.152,
+        "domino": false
+      },
+      {
+        "n": 0.148,
+        "c": 0.132,
+        "domino": false
+      },
+      {
+        "n": 0.444,
+        "c": 0.678,
+        "domino": false
+      },
+      {
+        "n": 0.028,
+        "c": 0.306,
+        "domino": false
+      },
+      {
+        "n": 0.035,
+        "c": 0.18,
+        "domino": false
+      },
+      {
+        "n": -0.045,
+        "c": -0.025,
+        "domino": false
+      },
+      {
+        "n": 0.005,
+        "c": 0.008,
+        "domino": false
+      },
+      {
+        "n": 0.356,
+        "c": 0.605,
+        "domino": false
+      },
+      {
+        "n": -0.02,
+        "c": 0.045,
+        "domino": false
+      },
+      {
+        "n": 0.052,
+        "c": -0.095,
+        "domino": false
+      },
+      {
+        "n": 0.379,
+        "c": 0.223,
+        "domino": false
+      },
+      {
+        "n": 0.309,
+        "c": 0.719,
+        "domino": false
+      },
+      {
+        "n": 0.02,
+        "c": 0.092,
+        "domino": false
+      },
+      {
+        "n": 0.283,
+        "c": 0.501,
+        "domino": false
+      },
+      {
+        "n": 0.059,
+        "c": 0.074,
+        "domino": false
+      },
+      {
+        "n": 0.504,
+        "c": 0.678,
+        "domino": false
+      },
+      {
+        "n": 0.532,
+        "c": 0.717,
+        "domino": false
+      },
+      {
+        "n": 0.119,
+        "c": 0.063,
+        "domino": false
+      },
+      {
+        "n": 0.018,
+        "c": 0.397,
+        "domino": false
+      },
+      {
+        "n": 0.231,
+        "c": 0.479,
+        "domino": false
+      },
+      {
+        "n": 0.056,
+        "c": 0.372,
+        "domino": false
+      },
+      {
+        "n": 0.03,
+        "c": -0.216,
+        "domino": false
+      },
+      {
+        "n": 0.567,
+        "c": 0.834,
+        "domino": false
+      },
+      {
+        "n": 0.413,
+        "c": 0.164,
+        "domino": false
+      },
+      {
+        "n": 0.014,
+        "c": 0.35,
+        "domino": false
+      },
+      {
+        "n": 0.314,
+        "c": 0.147,
+        "domino": false
+      },
+      {
+        "n": 0.058,
+        "c": -0.023,
+        "domino": false
+      },
+      {
+        "n": 0.158,
+        "c": 0.151,
+        "domino": false
+      },
+      {
+        "n": 0.002,
+        "c": -0.292,
+        "domino": false
+      },
+      {
+        "n": 0.131,
+        "c": 0.151,
+        "domino": false
+      },
+      {
+        "n": -0.017,
+        "c": -0.109,
+        "domino": false
+      },
+      {
+        "n": 0.136,
+        "c": 0.133,
+        "domino": false
+      },
+      {
+        "n": 0.075,
+        "c": 0.01,
+        "domino": false
+      },
+      {
+        "n": 0.076,
+        "c": 0.308,
+        "domino": false
+      },
+      {
+        "n": 0.027,
+        "c": 0.268,
+        "domino": false
+      },
+      {
+        "n": 0.635,
+        "c": 0.683,
+        "domino": false
+      },
+      {
+        "n": 0.063,
+        "c": 0.252,
+        "domino": false
+      },
+      {
+        "n": 0.189,
+        "c": 0.208,
+        "domino": false
+      },
+      {
+        "n": 0.339,
+        "c": 0.431,
+        "domino": false
+      },
+      {
+        "n": -0.022,
+        "c": -0.06,
+        "domino": false
+      },
+      {
+        "n": -0.029,
+        "c": 0.127,
+        "domino": false
+      },
+      {
+        "n": 0.056,
+        "c": 0.018,
+        "domino": false
+      },
+      {
+        "n": 0.628,
+        "c": 0.718,
+        "domino": false
+      },
+      {
+        "n": -0.009,
+        "c": 0.416,
+        "domino": false
+      },
+      {
+        "n": 0.118,
+        "c": 0.082,
+        "domino": false
+      },
+      {
+        "n": -0.006,
+        "c": 0.172,
+        "domino": false
+      },
+      {
+        "n": 0.082,
+        "c": 0.09,
+        "domino": false
+      },
+      {
+        "n": -0.018,
+        "c": 0.065,
+        "domino": false
+      },
+      {
+        "n": 0.03,
+        "c": 0.484,
+        "domino": false
+      },
+      {
+        "n": 0.062,
+        "c": 0.146,
+        "domino": false
+      },
+      {
+        "n": 0.435,
+        "c": 0.788,
+        "domino": false
+      },
+      {
+        "n": 0.101,
+        "c": 0.123,
+        "domino": false
+      },
+      {
+        "n": 0.029,
+        "c": 0.031,
+        "domino": false
+      },
+      {
+        "n": 0.242,
+        "c": 0.051,
+        "domino": false
+      },
+      {
+        "n": -0.033,
+        "c": 0.105,
+        "domino": false
+      },
+      {
+        "n": 0.031,
+        "c": 0.168,
+        "domino": false
+      },
+      {
+        "n": 0.051,
+        "c": -0.0,
+        "domino": false
+      },
+      {
+        "n": 0.226,
+        "c": 0.275,
+        "domino": false
+      },
+      {
+        "n": 0.214,
+        "c": 0.376,
+        "domino": false
+      },
+      {
+        "n": 0.404,
+        "c": 0.691,
+        "domino": false
+      },
+      {
+        "n": 0.02,
+        "c": 0.098,
+        "domino": false
+      },
+      {
+        "n": 0.365,
+        "c": 0.572,
+        "domino": false
+      },
+      {
+        "n": 0.469,
+        "c": 0.323,
+        "domino": false
+      },
+      {
+        "n": -0.016,
+        "c": 0.008,
+        "domino": false
+      },
+      {
+        "n": 0.376,
+        "c": 0.457,
+        "domino": false
+      },
+      {
+        "n": 0.17,
+        "c": 0.028,
+        "domino": false
+      },
+      {
+        "n": -0.077,
+        "c": -0.032,
+        "domino": false
+      },
+      {
+        "n": 0.337,
+        "c": 0.527,
+        "domino": false
+      },
+      {
+        "n": 0.284,
+        "c": 0.297,
+        "domino": false
+      },
+      {
+        "n": -0.069,
+        "c": 0.041,
+        "domino": false
+      },
+      {
+        "n": -0.107,
+        "c": -0.019,
+        "domino": false
+      },
+      {
+        "n": -0.06,
+        "c": -0.237,
+        "domino": false
+      },
+      {
+        "n": 0.233,
+        "c": 0.156,
+        "domino": false
+      },
+      {
+        "n": 0.428,
+        "c": 0.74,
+        "domino": false
+      },
+      {
+        "n": 0.106,
+        "c": 0.028,
+        "domino": false
+      },
+      {
+        "n": 0.024,
+        "c": 0.233,
+        "domino": false
+      },
+      {
+        "n": 0.211,
+        "c": 0.205,
+        "domino": false
+      },
+      {
+        "n": 0.266,
+        "c": 0.341,
+        "domino": false
+      },
+      {
+        "n": 0.187,
+        "c": 0.373,
+        "domino": false
+      },
+      {
+        "n": -0.043,
+        "c": -0.389,
+        "domino": false
+      },
+      {
+        "n": 0.096,
+        "c": -0.085,
+        "domino": false
+      },
+      {
+        "n": 0.263,
+        "c": 0.574,
+        "domino": false
+      },
+      {
+        "n": 0.227,
+        "c": 0.335,
+        "domino": false
+      },
+      {
+        "n": 0.558,
+        "c": 0.719,
+        "domino": false
+      },
+      {
+        "n": 0.471,
+        "c": 0.402,
+        "domino": false
+      },
+      {
+        "n": -0.015,
+        "c": 0.054,
+        "domino": false
+      },
+      {
+        "n": 0.021,
+        "c": 0.088,
+        "domino": false
+      },
+      {
+        "n": -0.042,
+        "c": 0.068,
+        "domino": false
+      },
+      {
+        "n": 0.001,
+        "c": -0.07,
+        "domino": false
+      },
+      {
+        "n": 0.03,
+        "c": 0.197,
+        "domino": false
+      },
+      {
+        "n": 0.787,
+        "c": 0.704,
+        "domino": false
+      },
+      {
+        "n": 0.015,
+        "c": 0.32,
+        "domino": false
+      },
+      {
+        "n": 0.509,
+        "c": 0.74,
+        "domino": false
+      },
+      {
+        "n": -0.013,
+        "c": -0.089,
+        "domino": false
+      },
+      {
+        "n": 0.331,
+        "c": 0.423,
+        "domino": false
+      },
+      {
+        "n": 0.143,
+        "c": 0.123,
+        "domino": false
+      },
+      {
+        "n": 0.041,
+        "c": 0.211,
+        "domino": false
+      },
+      {
+        "n": 0.472,
+        "c": 0.385,
+        "domino": false
+      },
+      {
+        "n": 0.325,
+        "c": 0.489,
+        "domino": false
+      },
+      {
+        "n": -0.008,
+        "c": 0.114,
+        "domino": false
+      },
+      {
+        "n": 0.177,
+        "c": 0.045,
+        "domino": false
+      },
+      {
+        "n": 0.007,
+        "c": 0.041,
+        "domino": false
+      },
+      {
+        "n": 0.015,
+        "c": -0.014,
+        "domino": false
+      },
+      {
+        "n": 0.452,
+        "c": 0.513,
+        "domino": false
+      },
+      {
+        "n": -0.038,
+        "c": 0.348,
+        "domino": false
+      },
+      {
+        "n": 0.552,
+        "c": 0.739,
+        "domino": false
+      },
+      {
+        "n": 0.04,
+        "c": 0.312,
+        "domino": false
+      },
+      {
+        "n": 0.162,
+        "c": 0.32,
+        "domino": false
+      },
+      {
+        "n": 0.314,
+        "c": 0.188,
+        "domino": false
+      },
+      {
+        "n": 0.096,
+        "c": 0.406,
+        "domino": false
+      },
+      {
+        "n": 0.162,
+        "c": 0.442,
+        "domino": false
+      },
+      {
+        "n": 0.025,
+        "c": -0.425,
+        "domino": false
+      },
+      {
+        "n": 0.374,
+        "c": 0.529,
+        "domino": false
+      },
+      {
+        "n": -0.011,
+        "c": -0.028,
+        "domino": false
+      },
+      {
+        "n": 0.044,
+        "c": 0.08,
+        "domino": false
+      },
+      {
+        "n": 0.046,
+        "c": 0.058,
+        "domino": false
+      },
+      {
+        "n": 0.378,
+        "c": 0.289,
+        "domino": false
+      },
+      {
+        "n": 0.089,
+        "c": 0.331,
+        "domino": false
+      },
+      {
+        "n": 0.435,
+        "c": 0.762,
+        "domino": false
+      },
+      {
+        "n": -0.107,
+        "c": -0.091,
+        "domino": false
+      },
+      {
+        "n": 0.045,
+        "c": 0.092,
+        "domino": false
+      },
+      {
+        "n": 0.355,
+        "c": 0.549,
+        "domino": false
+      },
+      {
+        "n": 0.092,
+        "c": 0.333,
+        "domino": false
+      },
+      {
+        "n": 0.104,
+        "c": 0.194,
+        "domino": false
+      },
+      {
+        "n": 0.011,
+        "c": 0.141,
+        "domino": false
+      },
+      {
+        "n": 0.087,
+        "c": 0.293,
+        "domino": false
+      },
+      {
+        "n": 0.032,
+        "c": 0.229,
+        "domino": false
+      },
+      {
+        "n": -0.056,
+        "c": 0.138,
+        "domino": false
+      },
+      {
+        "n": -0.001,
+        "c": 0.04,
+        "domino": false
+      },
+      {
+        "n": 0.135,
+        "c": 0.068,
+        "domino": false
+      },
+      {
+        "n": -0.005,
+        "c": 0.224,
+        "domino": false
+      },
+      {
+        "n": -0.022,
+        "c": -0.078,
+        "domino": false
+      },
+      {
+        "n": 0.484,
+        "c": 0.569,
+        "domino": false
+      },
+      {
+        "n": 0.135,
+        "c": 0.035,
+        "domino": false
+      },
+      {
+        "n": 0.021,
+        "c": 0.272,
+        "domino": false
+      },
+      {
+        "n": 0.026,
+        "c": 0.003,
+        "domino": false
+      },
+      {
+        "n": 0.423,
+        "c": 0.527,
+        "domino": false
+      },
+      {
+        "n": 0.458,
+        "c": 0.6,
+        "domino": false
+      },
+      {
+        "n": -0.016,
+        "c": 0.06,
+        "domino": false
+      },
+      {
+        "n": 0.007,
+        "c": -0.01,
+        "domino": false
+      },
+      {
+        "n": -0.002,
+        "c": -0.018,
+        "domino": false
+      },
+      {
+        "n": 0.06,
+        "c": -0.328,
+        "domino": false
+      },
+      {
+        "n": 0.304,
+        "c": 0.265,
+        "domino": false
+      },
+      {
+        "n": 0.042,
+        "c": 0.265,
+        "domino": false
+      },
+      {
+        "n": -0.042,
+        "c": 0.234,
+        "domino": false
+      },
+      {
+        "n": 0.043,
+        "c": -0.007,
+        "domino": false
+      },
+      {
+        "n": 0.17,
+        "c": 0.228,
+        "domino": false
+      },
+      {
+        "n": 0.152,
+        "c": 0.273,
+        "domino": false
+      },
+      {
+        "n": 0.287,
+        "c": 0.538,
+        "domino": false
+      },
+      {
+        "n": 0.116,
+        "c": 0.261,
+        "domino": false
+      },
+      {
+        "n": 0.016,
+        "c": 0.06,
+        "domino": false
+      },
+      {
+        "n": -0.001,
+        "c": 0.316,
+        "domino": false
+      },
+      {
+        "n": 0.172,
+        "c": 0.378,
+        "domino": false
+      },
+      {
+        "n": 0.024,
+        "c": 0.161,
+        "domino": false
+      },
+      {
+        "n": 0.023,
+        "c": 0.162,
+        "domino": false
+      },
+      {
+        "n": 0.387,
+        "c": 0.505,
+        "domino": false
+      },
+      {
+        "n": 0.083,
+        "c": 0.076,
+        "domino": false
+      },
+      {
+        "n": -0.096,
+        "c": -0.284,
+        "domino": false
+      },
+      {
+        "n": 0.445,
+        "c": 0.372,
+        "domino": false
+      },
+      {
+        "n": 0.091,
+        "c": 0.233,
+        "domino": false
+      },
+      {
+        "n": -0.043,
+        "c": 0.088,
+        "domino": false
+      },
+      {
+        "n": 0.516,
+        "c": 0.698,
+        "domino": false
+      },
+      {
+        "n": 0.06,
+        "c": -0.084,
+        "domino": false
+      },
+      {
+        "n": 0.017,
+        "c": 0.017,
+        "domino": false
+      },
+      {
+        "n": 0.125,
+        "c": 0.393,
+        "domino": false
+      },
+      {
+        "n": 0.0,
+        "c": 0.0,
+        "domino": false
+      },
+      {
+        "n": 0.286,
+        "c": -0.134,
+        "domino": false
+      },
+      {
+        "n": 0.306,
+        "c": 0.373,
+        "domino": false
+      },
+      {
+        "n": 0.066,
+        "c": 0.274,
+        "domino": false
+      },
+      {
+        "n": 0.018,
+        "c": 0.094,
+        "domino": false
+      },
+      {
+        "n": 0.656,
+        "c": 0.725,
+        "domino": false
+      },
+      {
+        "n": 0.457,
+        "c": 0.055,
+        "domino": false
+      },
+      {
+        "n": 0.092,
+        "c": 0.208,
+        "domino": false
+      },
+      {
+        "n": 0.121,
+        "c": -0.003,
+        "domino": false
+      },
+      {
+        "n": 0.081,
+        "c": 0.228,
+        "domino": false
+      },
+      {
+        "n": -0.007,
+        "c": 0.193,
+        "domino": false
+      },
+      {
+        "n": 0.142,
+        "c": 0.339,
+        "domino": false
+      },
+      {
+        "n": 0.306,
+        "c": 0.682,
+        "domino": false
+      },
+      {
+        "n": 0.025,
+        "c": 0.165,
+        "domino": false
+      },
+      {
+        "n": 0.012,
+        "c": 0.076,
+        "domino": false
+      },
+      {
+        "n": 0.385,
+        "c": 0.743,
+        "domino": false
+      },
+      {
+        "n": 0.016,
+        "c": -0.242,
+        "domino": false
+      },
+      {
+        "n": 0.127,
+        "c": -0.023,
+        "domino": false
+      },
+      {
+        "n": 0.667,
+        "c": 0.806,
+        "domino": false
+      },
+      {
+        "n": 0.017,
+        "c": 0.051,
+        "domino": false
+      },
+      {
+        "n": 0.329,
+        "c": 0.253,
+        "domino": false
+      },
+      {
+        "n": 0.0,
+        "c": 0.108,
+        "domino": false
+      },
+      {
+        "n": 0.102,
+        "c": 0.254,
+        "domino": false
+      },
+      {
+        "n": 0.104,
+        "c": 0.111,
+        "domino": false
+      },
+      {
+        "n": 0.304,
+        "c": 0.271,
+        "domino": false
+      },
+      {
+        "n": -0.02,
+        "c": 0.071,
+        "domino": false
+      },
+      {
+        "n": 0.017,
+        "c": -0.025,
+        "domino": false
+      },
+      {
+        "n": 0.373,
+        "c": 0.65,
+        "domino": false
+      },
+      {
+        "n": 0.26,
+        "c": 0.336,
+        "domino": false
+      },
+      {
+        "n": 0.053,
+        "c": 0.092,
+        "domino": false
+      },
+      {
+        "n": 0.005,
+        "c": 0.085,
+        "domino": false
+      },
+      {
+        "n": 0.429,
+        "c": 0.206,
+        "domino": false
+      },
+      {
+        "n": 0.137,
+        "c": -0.067,
+        "domino": false
+      },
+      {
+        "n": -0.119,
+        "c": 0.016,
+        "domino": false
+      },
+      {
+        "n": 0.017,
+        "c": 0.193,
+        "domino": false
+      },
+      {
+        "n": 0.07,
+        "c": -0.019,
+        "domino": false
+      },
+      {
+        "n": 0.226,
+        "c": 0.582,
+        "domino": false
+      },
+      {
+        "n": 0.469,
+        "c": 0.633,
+        "domino": false
+      },
+      {
+        "n": 0.293,
+        "c": 0.486,
+        "domino": false
+      },
+      {
+        "n": 0.163,
+        "c": 0.301,
+        "domino": true,
+        "lbl": "Ethereum V4 REZ/USDC (100bp) / Ethereum V4 1INCH/USDC (100bp)"
+      },
+      {
+        "n": 0.266,
+        "c": 0.519,
+        "domino": true,
+        "lbl": "Arbitrum V3 SOL/USDC (100bp) / Ethereum V4 ETH/API3 (100bp)"
+      },
+      {
+        "n": 0.395,
+        "c": 0.57,
+        "domino": true,
+        "lbl": "Ethereum V4 DOLO/USD1 (30bp) / Arbitrum V3 WETH/USDC (100bp)"
+      },
+      {
+        "n": 0.378,
+        "c": 0.463,
+        "domino": true,
+        "lbl": "Ethereum V2 WETH/FLOKI (30bp) / Ethereum V4 DOLO/USD1 (30bp)"
+      },
+      {
+        "n": 0.225,
+        "c": 0.466,
+        "domino": true,
+        "lbl": "Ethereum V3 USDC/EIGEN (100bp) / Ethereum V3 WAXP/USDT (30bp)"
+      },
+      {
+        "n": 0.396,
+        "c": 0.556,
+        "domino": true,
+        "lbl": "Base V3 WETH/USDC (100bp) / Ethereum V4 DOLO/USD1 (30bp)"
+      },
+      {
+        "n": 0.351,
+        "c": 0.479,
+        "domino": true,
+        "lbl": "Ethereum V3 DOLO/USDC (30bp) / Arbitrum V3 WETH/USDC (100bp)"
+      },
+      {
+        "n": 0.031,
+        "c": 0.214,
+        "domino": true,
+        "lbl": "Ethereum V4 TREE/USDC (100bp) / Base V4 ETH/USDC (200bp)"
+      },
+      {
+        "n": 0.398,
+        "c": 0.624,
+        "domino": true,
+        "lbl": "Ethereum V4 DOLO/USD1 (30bp) / Ethereum V3 USDC/WETH (100bp)"
+      },
+      {
+        "n": 0.223,
+        "c": 0.588,
+        "domino": true,
+        "lbl": "Ethereum V4 DOLO/USD1 (30bp) / Ethereum V4 REZ/USDC (100bp)"
+      },
+      {
+        "n": 0.463,
+        "c": 0.301,
+        "domino": true,
+        "lbl": "Ethereum V4 DOLO/USD1 (30bp) / Ethereum V4 1INCH/USDC (100bp)"
+      },
+      {
+        "n": 0.242,
+        "c": 0.517,
+        "domino": true,
+        "lbl": "Ethereum V4 REZ/USDC (100bp) / Ethereum V3 DOLO/USDC (30bp)"
+      },
+      {
+        "n": 0.064,
+        "c": 0.435,
+        "domino": true,
+        "lbl": "Ethereum V4 REZ/USDC (100bp) / Ethereum V3 WAXP/USDT (30bp)"
+      },
+      {
+        "n": 0.229,
+        "c": 0.363,
+        "domino": true,
+        "lbl": "Ethereum V3 WETH/EIGEN (30bp) / Ethereum V3 WAXP/USDT (30bp)"
+      },
+      {
+        "n": 0.224,
+        "c": 0.583,
+        "domino": true,
+        "lbl": "Ethereum V4 USDC/NEWT (30bp) / Base V4 ETH/USDC (200bp)"
+      },
+      {
+        "n": 0.149,
+        "c": -0.099,
+        "domino": true,
+        "lbl": "Base V3 USDC/MEME.ssi (30bp) / Ethereum V3 WLFI/USDT (100bp)"
+      },
+      {
+        "n": 0.389,
+        "c": 0.41,
+        "domino": true,
+        "lbl": "Ethereum V2 WETH/FLOKI (30bp) / Ethereum V3 DOLO/USDC (30bp)"
+      },
+      {
+        "n": 0.335,
+        "c": 0.63,
+        "domino": true,
+        "lbl": "Ethereum V4 DOLO/USD1 (30bp) / Arbitrum V3 USDC/GMX (100bp)"
+      },
+      {
+        "n": 0.205,
+        "c": 0.206,
+        "domino": true,
+        "lbl": "Ethereum V4 1INCH/USDC (100bp) / Ethereum V3 WAXP/USDT (30bp)"
+      },
+      {
+        "n": 0.216,
+        "c": 0.266,
+        "domino": true,
+        "lbl": "Ethereum V4 TREE/USDC (100bp) / Ethereum V3 DOLO/USDC (30bp)"
+      },
+      {
+        "n": 0.215,
+        "c": 0.402,
+        "domino": true,
+        "lbl": "Binance EIGEN Perp / Ethereum V3 WAXP/USDT (30bp)"
+      },
+      {
+        "n": 0.278,
+        "c": 0.277,
+        "domino": true,
+        "lbl": "Ethereum V3 DOLO/USDC (30bp) / Ethereum V3 WAXP/USDT (30bp)"
+      },
+      {
+        "n": 0.15,
+        "c": 0.626,
+        "domino": true,
+        "lbl": "Ethereum V4 REZ/USDC (100bp) / Arbitrum V3 WETH/USDC (100bp)"
+      },
+      {
+        "n": 0.003,
+        "c": 0.015,
+        "domino": true,
+        "lbl": "Ethereum V3 WETH/COW (30bp) / Ethereum V4 TREE/USDC (100bp)"
+      },
+      {
+        "n": 0.402,
+        "c": 0.428,
+        "domino": true,
+        "lbl": "Ethereum V3 wTAO/USDC (100bp) / Ethereum V2 API3/WETH (30bp)"
+      }
+    ]
+  },
+  "opp5_timescale": {
+    "n_overlap_markets": 435,
+    "n_discovered_m1_m5": 491,
+    "top50_retention_m6_pct": 100.0,
+    "top_divergent_pairs": [
+      {
+        "market_a": "Ethereum V2 USDC/WETH (30bp)",
+        "market_b": "Ethereum V3 wNXM/WETH (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 469089.0,
+        "rt_fee_bps": 64.0,
+        "corr_5m_m6": 0.044,
+        "corr_1h_m6": 0.279,
+        "corr_1d_m6": 0.918,
+        "jump_5m_to_1d_m6": 0.874,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 18,
+          "hit_pct": 33.3,
+          "gross_bps": 1257.7,
+          "fee_bps": 1152.0,
+          "net_bps": 105.7
+        }
+      },
+      {
+        "market_a": "Ethereum V3 WBTC/kBTC (1bp)",
+        "market_b": "Base V4 ETH/cbBTC (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "tvl_min_usd": 371135.0,
+        "rt_fee_bps": 35.1,
+        "corr_5m_m6": 0.196,
+        "corr_1h_m6": 0.745,
+        "corr_1d_m6": 0.974,
+        "jump_5m_to_1d_m6": 0.778,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 22,
+          "hit_pct": 40.9,
+          "gross_bps": 720.6,
+          "fee_bps": 771.4,
+          "net_bps": -50.8
+        }
+      },
+      {
+        "market_a": "Ethereum V4 XAUt/USDC (5bp)",
+        "market_b": "Ethereum V3 XAUt/WETH (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 985315.0,
+        "rt_fee_bps": 39.0,
+        "corr_5m_m6": -0.193,
+        "corr_1h_m6": 0.629,
+        "corr_1d_m6": 0.98,
+        "jump_5m_to_1d_m6": 1.174,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 24,
+          "hit_pct": 0.0,
+          "gross_bps": 16.7,
+          "fee_bps": 936.6,
+          "net_bps": -919.9
+        }
+      },
+      {
+        "market_a": "Ethereum V3 XAUt/WETH (30bp)",
+        "market_b": "Ethereum V3 PAXG/USDT (5bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 74067.0,
+        "rt_fee_bps": 39.2,
+        "corr_5m_m6": -0.443,
+        "corr_1h_m6": 0.483,
+        "corr_1d_m6": 0.983,
+        "jump_5m_to_1d_m6": 1.426,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 22,
+          "hit_pct": 0.0,
+          "gross_bps": 134.5,
+          "fee_bps": 861.8,
+          "net_bps": -727.3
+        }
+      },
+      {
+        "market_a": "Ethereum V4 ETH/XAUt (30bp)",
+        "market_b": "Ethereum V3 PAXG/USDT (5bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 74067.0,
+        "rt_fee_bps": 39.2,
+        "corr_5m_m6": -0.273,
+        "corr_1h_m6": 0.428,
+        "corr_1d_m6": 0.973,
+        "jump_5m_to_1d_m6": 1.246,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 16,
+          "hit_pct": 0.0,
+          "gross_bps": 118.7,
+          "fee_bps": 626.7,
+          "net_bps": -508.0
+        }
+      },
+      {
+        "market_a": "Ethereum V3 WBTC/kBTC (1bp)",
+        "market_b": "Ethereum V2 WETH/USDT (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 14379370.0,
+        "rt_fee_bps": 27.4,
+        "corr_5m_m6": 0.09,
+        "corr_1h_m6": 0.645,
+        "corr_1d_m6": 0.891,
+        "jump_5m_to_1d_m6": 0.801,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 9,
+          "hit_pct": 33.3,
+          "gross_bps": 14.4,
+          "fee_bps": 246.2,
+          "net_bps": -231.8
+        }
+      },
+      {
+        "market_a": "Ethereum V3 XAUt/WETH (30bp)",
+        "market_b": "Ethereum V4 XAUt/USDT (4bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 232245.0,
+        "rt_fee_bps": 38.4,
+        "corr_5m_m6": -0.404,
+        "corr_1h_m6": 0.485,
+        "corr_1d_m6": 0.983,
+        "jump_5m_to_1d_m6": 1.387,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 20,
+          "hit_pct": 0.0,
+          "gross_bps": 92.4,
+          "fee_bps": 768.2,
+          "net_bps": -675.8
+        }
+      },
+      {
+        "market_a": "Ethereum V2 WETH/USDT (30bp)",
+        "market_b": "Ethereum V2 USDC/WETH (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 14379370.0,
+        "rt_fee_bps": 64.0,
+        "corr_5m_m6": 0.216,
+        "corr_1h_m6": 0.496,
+        "corr_1d_m6": 0.945,
+        "jump_5m_to_1d_m6": 0.729,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 14,
+          "hit_pct": 0.0,
+          "gross_bps": -337.3,
+          "fee_bps": 896.0,
+          "net_bps": -1233.3
+        }
+      },
+      {
+        "market_a": "Ethereum V4 XAUt/USDC (5bp)",
+        "market_b": "Ethereum V4 WBTC/XAUt (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 748326.0,
+        "rt_fee_bps": 38.9,
+        "corr_5m_m6": 0.117,
+        "corr_1h_m6": 0.554,
+        "corr_1d_m6": 0.964,
+        "jump_5m_to_1d_m6": 0.847,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 21,
+          "hit_pct": 0.0,
+          "gross_bps": 209.3,
+          "fee_bps": 817.4,
+          "net_bps": -608.1
+        }
+      },
+      {
+        "market_a": "Ethereum V3 PAXG/USDT (5bp)",
+        "market_b": "Ethereum V3 WBTC/XAUt (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 74067.0,
+        "rt_fee_bps": 39.0,
+        "corr_5m_m6": 0.339,
+        "corr_1h_m6": 0.503,
+        "corr_1d_m6": 0.971,
+        "jump_5m_to_1d_m6": 0.632,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 22,
+          "hit_pct": 0.0,
+          "gross_bps": 140.4,
+          "fee_bps": 859.0,
+          "net_bps": -718.6
+        }
+      },
+      {
+        "market_a": "Ethereum V4 XAUt/USDC (5bp)",
+        "market_b": "Ethereum V3 WBTC/XAUt (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 985315.0,
+        "rt_fee_bps": 38.9,
+        "corr_5m_m6": 0.257,
+        "corr_1h_m6": 0.62,
+        "corr_1d_m6": 0.969,
+        "jump_5m_to_1d_m6": 0.711,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 20,
+          "hit_pct": 0.0,
+          "gross_bps": 52.7,
+          "fee_bps": 778.7,
+          "net_bps": -726.0
+        }
+      },
+      {
+        "market_a": "Ethereum V4 WBTC/XAUt (30bp)",
+        "market_b": "Ethereum V3 PAXG/USDT (5bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 74067.0,
+        "rt_fee_bps": 39.1,
+        "corr_5m_m6": 0.047,
+        "corr_1h_m6": 0.466,
+        "corr_1d_m6": 0.966,
+        "jump_5m_to_1d_m6": 0.918,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 23,
+          "hit_pct": 4.3,
+          "gross_bps": 268.2,
+          "fee_bps": 898.8,
+          "net_bps": -630.7
+        }
+      },
+      {
+        "market_a": "Ethereum V4 ETH/WBTC (30bp)",
+        "market_b": "Ethereum V3 WBTC/kBTC (1bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 11602810.0,
+        "rt_fee_bps": 35.1,
+        "corr_5m_m6": 0.178,
+        "corr_1h_m6": 0.74,
+        "corr_1d_m6": 0.943,
+        "jump_5m_to_1d_m6": 0.765,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 20,
+          "hit_pct": 25.0,
+          "gross_bps": -314.6,
+          "fee_bps": 702.2,
+          "net_bps": -1016.8
+        }
+      },
+      {
+        "market_a": "Ethereum V4 XAUt/USDT (4bp)",
+        "market_b": "Ethereum V3 WBTC/XAUt (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 232245.0,
+        "rt_fee_bps": 38.3,
+        "corr_5m_m6": 0.351,
+        "corr_1h_m6": 0.497,
+        "corr_1d_m6": 0.974,
+        "jump_5m_to_1d_m6": 0.623,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 21,
+          "hit_pct": 0.0,
+          "gross_bps": -25.4,
+          "fee_bps": 804.2,
+          "net_bps": -829.5
+        }
+      },
+      {
+        "market_a": "Ethereum V2 WETH/USDT (30bp)",
+        "market_b": "Ethereum V3 wNXM/WETH (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 469089.0,
+        "rt_fee_bps": 64.0,
+        "corr_5m_m6": 0.044,
+        "corr_1h_m6": 0.4,
+        "corr_1d_m6": 0.909,
+        "jump_5m_to_1d_m6": 0.865,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 17,
+          "hit_pct": 41.2,
+          "gross_bps": 1154.8,
+          "fee_bps": 1088.0,
+          "net_bps": 66.8
+        }
+      },
+      {
+        "market_a": "Ethereum V3 XAUt/USDT (5bp)",
+        "market_b": "Ethereum V3 XAUt/WETH (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 997353.0,
+        "rt_fee_bps": 39.0,
+        "corr_5m_m6": -0.386,
+        "corr_1h_m6": 0.517,
+        "corr_1d_m6": 0.982,
+        "jump_5m_to_1d_m6": 1.368,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 13,
+          "hit_pct": 0.0,
+          "gross_bps": -15.9,
+          "fee_bps": 506.8,
+          "net_bps": -522.7
+        }
+      },
+      {
+        "market_a": "Ethereum V4 XAUt/USDT (4bp)",
+        "market_b": "Ethereum V4 WBTC/XAUt (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 232245.0,
+        "rt_fee_bps": 38.3,
+        "corr_5m_m6": 0.057,
+        "corr_1h_m6": 0.469,
+        "corr_1d_m6": 0.968,
+        "jump_5m_to_1d_m6": 0.912,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 20,
+          "hit_pct": 0.0,
+          "gross_bps": 221.2,
+          "fee_bps": 765.7,
+          "net_bps": -544.5
+        }
+      },
+      {
+        "market_a": "Ethereum V3 PAXG/USDC (5bp)",
+        "market_b": "Ethereum V3 XAUt/WETH (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 997353.0,
+        "rt_fee_bps": 39.2,
+        "corr_5m_m6": -0.159,
+        "corr_1h_m6": 0.637,
+        "corr_1d_m6": 0.98,
+        "jump_5m_to_1d_m6": 1.14,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 24,
+          "hit_pct": 0.0,
+          "gross_bps": 166.5,
+          "fee_bps": 940.5,
+          "net_bps": -773.9
+        }
+      },
+      {
+        "market_a": "Ethereum V4 ETH/WBTC (30bp)",
+        "market_b": "Ethereum V2 WETH/USDT (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 11602810.0,
+        "rt_fee_bps": 64.0,
+        "corr_5m_m6": -0.172,
+        "corr_1h_m6": 0.656,
+        "corr_1d_m6": 0.911,
+        "jump_5m_to_1d_m6": 1.084,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 7,
+          "hit_pct": 28.6,
+          "gross_bps": 20.4,
+          "fee_bps": 448.0,
+          "net_bps": -427.6
+        }
+      },
+      {
+        "market_a": "Arbitrum V3 WBTC/EVA (30bp)",
+        "market_b": "Ethereum V2 USDC/WETH (30bp)",
+        "chain_a": "arbitrum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 125991.0,
+        "rt_fee_bps": 64.0,
+        "corr_5m_m6": 0.098,
+        "corr_1h_m6": 0.441,
+        "corr_1d_m6": 0.87,
+        "jump_5m_to_1d_m6": 0.772,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 13,
+          "hit_pct": 0.0,
+          "gross_bps": -91.6,
+          "fee_bps": 832.0,
+          "net_bps": -923.6
+        }
+      },
+      {
+        "market_a": "Ethereum V3 WBTC/kBTC (1bp)",
+        "market_b": "Arbitrum V3 WBTC/WETH (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "arbitrum",
+        "tvl_min_usd": 675718.0,
+        "rt_fee_bps": 35.1,
+        "corr_5m_m6": 0.211,
+        "corr_1h_m6": 0.724,
+        "corr_1d_m6": 0.975,
+        "jump_5m_to_1d_m6": 0.764,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 20,
+          "hit_pct": 50.0,
+          "gross_bps": 715.8,
+          "fee_bps": 702.4,
+          "net_bps": 13.4
+        }
+      },
+      {
+        "market_a": "Ethereum V4 ETH/XAUt (30bp)",
+        "market_b": "Ethereum V4 XAUt/USDT (4bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 232245.0,
+        "rt_fee_bps": 38.4,
+        "corr_5m_m6": -0.281,
+        "corr_1h_m6": 0.43,
+        "corr_1d_m6": 0.972,
+        "jump_5m_to_1d_m6": 1.253,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 24,
+          "hit_pct": 4.2,
+          "gross_bps": 144.7,
+          "fee_bps": 921.8,
+          "net_bps": -777.1
+        }
+      },
+      {
+        "market_a": "Ethereum V4 XAUt/USDT (5bp)",
+        "market_b": "Ethereum V3 XAUt/WETH (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 623810.0,
+        "rt_fee_bps": 39.0,
+        "corr_5m_m6": -0.434,
+        "corr_1h_m6": 0.513,
+        "corr_1d_m6": 0.982,
+        "jump_5m_to_1d_m6": 1.415,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 19,
+          "hit_pct": 0.0,
+          "gross_bps": 70.5,
+          "fee_bps": 740.6,
+          "net_bps": -670.2
+        }
+      },
+      {
+        "market_a": "Ethereum V2 WETH/USDT (30bp)",
+        "market_b": "Base V4 ETH/cbBTC (30bp)",
+        "chain_a": "ethereum",
+        "chain_b": "base",
+        "tvl_min_usd": 371135.0,
+        "rt_fee_bps": 64.0,
+        "corr_5m_m6": 0.165,
+        "corr_1h_m6": 0.645,
+        "corr_1d_m6": 0.917,
+        "jump_5m_to_1d_m6": 0.751,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 10,
+          "hit_pct": 10.0,
+          "gross_bps": 142.2,
+          "fee_bps": 640.0,
+          "net_bps": -497.8
+        }
+      },
+      {
+        "market_a": "Ethereum V3 XAUt/WETH (30bp)",
+        "market_b": "Ethereum V4 PAXG/USDC (5bp)",
+        "chain_a": "ethereum",
+        "chain_b": "ethereum",
+        "tvl_min_usd": 179770.0,
+        "rt_fee_bps": 39.2,
+        "corr_5m_m6": -0.209,
+        "corr_1h_m6": 0.676,
+        "corr_1d_m6": 0.982,
+        "jump_5m_to_1d_m6": 1.191,
+        "retained_m6": true,
+        "mr_m6": {
+          "n_trades": 29,
+          "hit_pct": 0.0,
+          "gross_bps": 125.5,
+          "fee_bps": 1137.2,
+          "net_bps": -1011.7
+        }
+      }
+    ]
+  }
+}
